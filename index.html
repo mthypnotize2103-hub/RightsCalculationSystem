@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบคิดสิทธิราชการ | Rights Calculation System</title>
+
+    <!-- Google Fonts: Sarabun -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --color-bg: #f0f9ff;
+        }
+        body {
+            background-color: var(--color-bg);
+            background-image: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0ea5e9; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7; 
+        }
+        input, select, button {
+            transition: all 0.3s ease;
+        }
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 3px solid #ffffff;
+            width: 20px;
+            height: 20px;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col relative">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-ocean-600 text-white p-2 rounded-lg">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <h1 class="font-bold text-xl text-ocean-900 tracking-wide">ระบบคิดสิทธิราชการ</h1>
+            </div>
+             <!-- Desktop Nav -->               
+            <nav class="hidden md:flex gap-4 text-sm font-medium text-slate-600">
+                <a href="https://drive.google.com/file/d/1rGUsODbic4BRHviHC51qsIUJCcZhWGlx/preview" target="_blank" rel="noopener noreferrer" class="hover:text-ocean-600 transition-colors">วิธีการนับเวลาราชการ</a>
+                <a href="#" class="open-manual-btn hover:text-ocean-600 transition-colors">คู่มือการใช้งาน</a>
+                <a href="https://www.facebook.com/pravat43rd" target="_blank" rel="noopener noreferrer" class="hover:text-ocean-600 transition-colors">ติดต่อเรา</a>
+            </nav>
+            <button id="mobileMenuBtn" class="md:hidden p-2 -mr-2 text-slate-600 hover:text-ocean-600 focus:outline-none transition-colors">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="md:hidden hidden absolute top-full left-0 w-full z-50 bg-white border-t border-slate-100 shadow-xl transition-all duration-300">
+            <div class="px-4 py-3 space-y-1">
+                <a href="https://drive.google.com/file/d/1rGUsODbic4BRHviHC51qsIUJCcZhWGlx/preview" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:text-ocean-700 hover:bg-ocean-50 transition-colors">วิธีการนับเวลาราชการ</a>
+                <a href="#" class="open-manual-btn block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:text-ocean-700 hover:bg-ocean-50 transition-colors">คู่มือการใช้งาน</a>
+                <a href="https://www.facebook.com/pravat43rd" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:text-ocean-700 hover:bg-ocean-50 transition-colors">ติดต่อเรา</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <div class="bg-white rounded-2xl shadow-md p-6 sm:p-10 border border-ocean-100">
+            
+            <div class="mb-8 border-b border-slate-100 pb-4">
+                <h2 class="text-2xl font-bold text-ocean-800"><i class="fa-solid fa-file-signature mr-2 text-ocean-500"></i> กรอกข้อมูลเพื่อคำนวณสิทธิ</h2>
+                <p class="text-slate-500 text-sm mt-1">โปรดกรอกวันเดือนปีเป็นตัวเลข 8 หลัก (เช่น 01012537 ระบบจะแปลงเป็น 1 ม.ค. 37)</p>
+            </div>
+
+            <form id="calcForm" class="space-y-8">
+                
+                <!-- Section 1: ข้อมูลส่วนตัวและยศ -->
+                <section>
+                    <h3 class="text-lg font-semibold text-ocean-700 mb-4 flex items-center"><i class="fa-solid fa-id-badge w-6 text-center mr-2"></i> ข้อมูลส่วนตัว</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- ยศ -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">ยศ <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <select id="rank" required class="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none appearance-none">
+                                    <option value="" disabled selected>เลือกยศ...</option>
+                                    <optgroup label="ชั้นประทวน">
+                                        <option value="พล.อส.">พล.อส.</option>
+                                        <option value="ส.ต.">ส.ต.</option>
+                                        <option value="ส.ท.">ส.ท.</option>
+                                        <option value="ส.อ.">ส.อ.</option>
+                                        <option value="จ.ส.ต.">จ.ส.ต.</option>
+                                        <option value="จ.ส.ท.">จ.ส.ท.</option>
+                                        <option value="จ.ส.อ.">จ.ส.อ.</option>
+                                    </optgroup>
+                                    <optgroup label="ชั้นสัญญาบัตร">
+                                        <option value="ร.ต.">ร.ต.</option>
+                                        <option value="ร.ท.">ร.ท.</option>
+                                        <option value="ร.อ.">ร.อ.</option>
+                                        <option value="พ.ต.">พ.ต.</option>
+                                        <option value="พ.ท.">พ.ท.</option>
+                                        <option value="พ.อ.">พ.อ.</option>
+                                        <option value="พล.ต.">พล.ต.</option>
+                                        <option value="พล.ท.">พล.ท.</option>
+                                        <option value="พล.อ.">พล.อ.</option>
+                                    </optgroup>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-slate-400 pointer-events-none text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- เพศ -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">เพศ <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <select id="gender" required class="w-full pl-3 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none appearance-none">
+                                    <option value="" disabled selected>เลือกเพศ...</option>
+                                    <option value="ชาย">ทหารชาย</option>
+                                    <option value="หญิง">ทหารหญิง</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3 top-3.5 text-slate-400 pointer-events-none text-sm"></i>
+                            </div>
+                        </div>
+
+                        <!-- วันเดือนปีเกิด -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">วัน/เดือน/ปีเกิด <span class="text-red-500">*</span></label>
+                            <input type="text" id="birthDate" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป (เช่น 21072529)" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                            <!-- เพิ่มส่วนแสดงผลวันเกษียณ -->
+                            <div id="retirementDateDisplay" class="text-[13px] text-ocean-700 mt-2 hidden bg-ocean-50/80 px-3 py-2 rounded-lg border border-ocean-100"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: ข้อมูลวันเวลา -->
+                <section>
+                    <h3 class="text-lg font-semibold text-ocean-700 mb-4 flex items-center"><i class="fa-solid fa-calendar-days w-6 text-center mr-2"></i> ข้อมูลวันที่เกี่ยวกับการรับราชการ</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                        <!-- วันบรรจุเข้ารับราชการ -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">วันบรรจุเข้ารับราชการ <span class="text-red-500">*</span></label>
+                            <input type="text" id="enlistmentDate" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป (เช่น 17092557)" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                        </div>
+
+                        <!-- วันที่ออกจากราชการ -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">วันที่ออกจากราชการ <span class="text-red-500">*</span></label>
+                            <input type="text" id="dischargeDate" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป (เช่น 01102589)" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                        </div>
+
+                        <!-- วันที่ปลดกองหนุน -->
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 flex flex-col justify-center">
+                            <label class="block text-sm font-medium text-ocean-800 mb-1"><i class="fa-solid fa-shield-halved mr-1"></i> วันปลดกองหนุนชั้น 3 ประเภท 1</label>
+                            <p class="text-[11px] text-ocean-600 mb-2 leading-tight">(ใช้พิจารณาเงื่อนไขเฉพาะชั้นประทวนชาย)</p>
+                            <input type="text" id="reserveDate" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป (เช่น 01112573)" class="w-full px-3 py-2.5 bg-white border border-blue-200 rounded-xl focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: ระยะเวลาราชการ -->
+                <section>
+                    <h3 class="text-lg font-semibold text-ocean-700 mb-4 flex items-center"><i class="fa-solid fa-stopwatch w-6 text-center mr-2"></i> ระยะเวลาราชการที่ใช้คำนวณ</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- เวลาราชการปกติ -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div class="flex justify-between items-center mb-4">
+                                <label class="block text-sm font-semibold text-slate-700">เวลาราชการปกติ</label>
+                                <button type="button" id="btnOpenNorm" class="text-xs bg-ocean-100 text-ocean-700 px-3 py-1.5 rounded-lg hover:bg-ocean-200 font-medium">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i> กรอกข้อมูล
+                                </button>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-lg py-3 px-4 text-center">
+                                <span id="normDisplay" class="text-lg font-bold text-ocean-700">0 ปี 0 เดือน 0 วัน</span>
+                            </div>
+                        </div>
+
+                        <!-- เวลาราชการทวีคูณ -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
+                            <div class="flex justify-between items-center mb-4">
+                                <label class="block text-sm font-semibold text-slate-700">เวลาราชการทวีคูณ</label>
+                                <button type="button" id="btnOpenMult" class="text-xs bg-ocean-100 text-ocean-700 px-3 py-1.5 rounded-lg hover:bg-ocean-200 font-medium">
+                                    <i class="fa-solid fa-pen-to-square mr-1"></i> กรอกข้อมูล
+                                </button>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-lg py-3 px-4 text-center">
+                                <span id="multDisplay" class="text-lg font-bold text-ocean-700">0 ปี 0 เดือน 0 วัน</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Submit Button -->
+                <div class="pt-4 flex items-center justify-between">
+                    <button type="button" id="resetBtn" class="px-6 py-3 text-slate-500 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium transition-colors">
+                        <i class="fa-solid fa-rotate-right mr-2"></i> เริ่มใหม่
+                    </button>
+                    <button type="submit" class="px-8 py-3 bg-ocean-600 hover:bg-ocean-700 text-white rounded-xl font-semibold shadow-md shadow-ocean-200 transition-colors flex items-center">
+                        <span id="btnLoader" class="loader"></span>
+                        <span id="btnText"><i class="fa-solid fa-calculator mr-2"></i> คำนวณสิทธิ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Result Card -->
+        <div id="resultCard" class="mt-8 bg-white rounded-2xl shadow-lg border-l-8 border-ocean-500 overflow-hidden hidden transition-all duration-500 transform translate-y-4 opacity-0">
+            <div class="p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4 border-b border-slate-100 pb-4">
+                    <h2 class="text-2xl font-bold text-slate-800"><i class="fa-solid fa-clipboard-check text-ocean-500 mr-2"></i> ผลการคำนวณสิทธิ</h2>
+                    <span class="bg-ocean-100 text-ocean-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">RESULT</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Summary Info -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between border-b border-slate-100 pb-2">
+                            <span class="text-slate-500 text-sm">ยศ / ระดับชั้น:</span>
+                            <span class="font-semibold text-slate-800" id="resRank">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 pb-2">
+                            <span class="text-slate-500 text-sm">อายุ (คำนวณถึงวันออก):</span>
+                            <span class="font-semibold text-slate-800" id="resAge">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-slate-100 pb-2">
+                            <span class="text-slate-500 text-sm">รวมเวลาราชการ (ปกติ+ทวีคูณ):</span>
+                            <span class="font-semibold text-slate-800" id="resServiceTime">-</span>
+                        </div>
+                        
+                        <!-- พื้นที่สำหรับแสดงห้วงเวลาการรับเบี้ยหวัด -->
+                        <div id="resPensionPeriodContainer" class="hidden mt-2"></div>
+                    </div>
+
+                    <!-- The Right Result -->
+                    <div class="flex flex-col justify-center items-center p-6 bg-ocean-50 rounded-xl border border-ocean-100 text-center">
+                        <span class="text-ocean-700 font-medium mb-2">สิทธิที่คุณจะได้รับคือ</span>
+                        <div id="resRight" class="text-3xl font-bold text-ocean-600 drop-shadow-sm">
+                            -
+                        </div>
+                        <p id="resReason" class="text-sm text-slate-500 mt-4 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- SECTION: คำนวณเงิน (รองรับทั้ง เบี้ยหวัด, บำเหน็จ, และ บำนาญ) -->
+                <div id="moneyCalcSection" class="mt-8 pt-8 border-t border-slate-200 hidden">
+                    <h3 id="moneyTitle" class="text-xl font-bold text-ocean-800 mb-5 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                        คำนวณเงิน
+                    </h3>
+                    
+                    <!-- ตัวเลือกประเภทเงิน (แสดงเฉพาะกรณีได้สิทธิ บำเหน็จหรือบำนาญ) -->
+                    <div id="pensionChoiceContainer" class="hidden mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">เลือกประเภทเงินที่ต้องการรับ <span class="text-red-500">*</span></label>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <label class="flex items-center gap-2 cursor-pointer p-4 border border-slate-200 rounded-xl bg-slate-50 hover:bg-slate-100 flex-1 transition-colors">
+                                <input type="radio" name="pensionType" value="lumpsum" class="w-4 h-4 text-ocean-600 focus:ring-ocean-500" checked>
+                                <span class="text-slate-700 font-medium">รับเงินบำเหน็จ (เงินก้อนเดียว)</span>
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer p-4 border border-slate-200 rounded-xl bg-slate-50 hover:bg-slate-100 flex-1 transition-colors">
+                                <input type="radio" name="pensionType" value="pension" class="w-4 h-4 text-ocean-600 focus:ring-ocean-500">
+                                <span class="text-slate-700 font-medium">รับเงินบำนาญ (เงินรายเดือน)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนสถานะ กบข. (แสดงกรณี บำเหน็จ หรือ บำนาญ) -->
+                    <div id="gpfContainer" class="hidden mb-6">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">สถานะสมาชิก กบข. <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <select id="gpfStatus" class="w-full pl-4 pr-10 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 outline-none appearance-none font-medium text-slate-700">
+                                <option value="no">ไม่เป็นสมาชิก กบข.</option>
+                                <option value="yes">เป็นสมาชิก กบข.</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-4 top-4 text-slate-400 pointer-events-none text-sm"></i>
+                        </div>
+                    </div>
+
+                    <!-- Input: เงินเดือนสุดท้าย และ เงินเพิ่มพิเศษ -->
+                    <div id="salaryInputGroup" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">เงินเดือนเดือนสุดท้าย (บาท)</label>
+                            <input type="number" id="baseSalary" min="0" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">เงินเพิ่มพิเศษ (บาท)</label>
+                            <input type="number" id="extraSalary" min="0" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Input: เงินเฉลี่ย 60 เดือน (แสดงเฉพาะ บำนาญ + กบข.) -->
+                    <div id="avg60InputGroup" class="hidden mb-6">
+                        <div class="flex justify-between items-end mb-1">
+                            <label class="block text-sm font-medium text-slate-700">เงินเดือนเฉลี่ย 60 เดือนสุดท้าย (บาท) <span class="text-red-500">*</span></label>
+                            <!-- ปุ่มเปิด Modal 60 เดือน -->
+                            <button type="button" id="btnOpenAvg60Modal" class="text-xs bg-ocean-100 text-ocean-700 px-3 py-1.5 rounded-lg hover:bg-ocean-200 font-medium transition-colors flex items-center shadow-sm">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i> กรอกข้อมูลเงินเดือน
+                            </button>
+                        </div>
+                        <input type="number" id="avg60Salary" min="0" placeholder="0" class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ocean-500 outline-none transition-colors">
+                    </div>
+                    
+                    <button type="button" id="btnCalcMoney" class="w-full sm:w-auto px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold shadow-md shadow-emerald-200 transition-colors flex items-center justify-center">
+                        <i class="fa-solid fa-calculator mr-2"></i> คำนวณเงิน
+                    </button>
+
+                    <!-- พื้นที่แสดงผลการคำนวณเงิน -->
+                    <div id="moneyResultArea" class="mt-6 p-6 bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl hidden shadow-sm">
+                        <div class="flex flex-col items-center text-center">
+                            <span class="text-emerald-800 font-medium mb-2" id="moneyResultLabel">จำนวนเงินที่จะได้รับประมาณ</span>
+                            <div class="text-4xl font-extrabold text-emerald-600 drop-shadow-sm mb-4" id="moneyResultDisplay">
+                                0.00 <span class="text-xl">บาท</span>
+                            </div>
+                            <div class="bg-white/60 px-4 py-3 rounded-xl border border-emerald-100 text-sm text-slate-600 max-w-xl w-full leading-relaxed" id="moneyFormulaDisplay">
+                                <!-- สูตรจะแสดงที่นี่ -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- พื้นที่แสดงผล ช.ค.บ. -->
+                    <div id="chkbResultArea" class="mt-4 p-5 bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 rounded-2xl hidden shadow-sm">
+                        <!-- ช.ค.บ. จะแสดงที่นี่ -->
+                    </div>
+
+                    <!-- พื้นที่แสดงผล บำเหน็จดำรงชีพ (แสดงเฉพาะบำนาญ) -->
+                    <div id="livingGratuityArea" class="mt-4 p-5 bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl hidden shadow-sm">
+                        <!-- บำเหน็จดำรงชีพ จะแสดงที่นี่ -->
+                    </div>
+                </div>
+                <!-- END SECTION คำนวณเงิน -->
+
+                <!-- พื้นที่แสดงผลสิทธิย้ายประเภท (สำหรับชั้นประทวน) -->
+                <div id="categoryChangeResultArea" class="mt-8 pt-8 border-t border-slate-200 hidden">
+                    <!-- สิทธิเมื่อครบกำหนดย้ายประเภท จะแสดงที่นี่ -->
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm text-slate-500">
+            <p>&copy; 2026 ระบบคิดสิทธิราชการ (Rights Calculation System).</p>
+            <p class="mt-1 text-xs">พัฒนาด้วย <i class="fa-solid fa-heart text-red-500"></i> | แผนกประวัติบำเหน็จและบำนาญ มณฑลทหารบกที่ 43</p>
+            
+            <!-- สถิติการเข้าใช้งาน -->
+            <div class="mt-5 pt-4 border-t border-slate-100 flex justify-center items-center gap-2">
+                <i class="fa-solid fa-chart-line text-ocean-500"></i>
+                <span class="text-slate-500 text-xs font-medium">สถิติการเข้าใช้งานระบบ: </span>
+                <div class="flex items-center" id="visitorCounter">
+                    <span class="text-slate-400 text-xs italic">กำลังโหลด...</span>
+                </div>
+                <span class="text-slate-500 text-xs font-medium">ครั้ง</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL FOR PERIOD ENTRY -->
+    <div id="periodModal" class="fixed inset-0 bg-slate-900/40 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-xl flex flex-col max-h-[90vh] transform scale-95 transition-transform duration-300" id="periodModalContent">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-white rounded-t-2xl z-10 shrink-0">
+                <h3 id="modalTitle" class="text-lg font-bold text-ocean-800">กรอกข้อมูลเวลาราชการ</h3>
+                <button type="button" id="btnCloseModal" class="text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Error Alert Container in Modal -->
+            <div id="modalErrorAlert" class="hidden px-6 py-3 bg-red-50 border-b border-red-100 flex items-center shrink-0">
+                <i class="fa-solid fa-circle-exclamation text-red-500 mr-2 text-lg"></i>
+                <span id="modalErrorText" class="text-sm text-red-700 font-medium"></span>
+            </div>
+            <!-- Modal Body (Scrollable) -->
+            <div class="px-6 py-4 overflow-y-auto flex-grow bg-slate-50/50" id="modalBody">
+                <!-- Rows will be injected here via JS -->
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-between items-center bg-white rounded-b-2xl z-10 shrink-0">
+                <button type="button" id="btnAddPeriodRow" class="text-sm text-ocean-600 font-medium hover:text-ocean-700 bg-ocean-50 hover:bg-ocean-100 px-4 py-2 rounded-lg transition-colors">
+                    <i class="fa-solid fa-plus mr-1"></i> เพิ่มช่วงเวลา
+                </button>
+                <div class="flex gap-3">
+                    <button type="button" id="btnCancelModal" class="px-5 py-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium transition-colors text-sm">
+                        ยกเลิก
+                    </button>
+                    <button type="button" id="btnSavePeriod" class="px-5 py-2 bg-ocean-600 hover:bg-ocean-700 text-white rounded-xl font-medium shadow-md shadow-ocean-200 transition-colors flex items-center text-sm">
+                        <i class="fa-solid fa-check mr-2"></i> คำนวณ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR 60 MONTHS AVERAGE -->
+    <div id="avg60Modal" class="fixed inset-0 bg-slate-900/40 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-xl flex flex-col max-h-[90vh] transform scale-95 transition-transform duration-300" id="avg60ModalContent">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-white rounded-t-2xl z-10 shrink-0">
+                <div class="flex flex-col">
+                    <h3 class="text-lg font-bold text-ocean-800">คำนวณเงินเดือนเฉลี่ย 60 เดือน</h3>
+                    <span class="text-xs text-slate-500 font-normal">ระบบแบ่งห้วงเวลาย้อนหลัง 60 เดือนให้อัตโนมัติตามรอบเลื่อนเงินเดือน</span>
+                </div>
+                <button type="button" id="btnCloseAvg60Modal" class="text-slate-400 hover:text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Modal Body (Scrollable) -->
+            <div class="px-6 py-4 overflow-y-auto flex-grow bg-slate-50/50 space-y-4" id="avg60ModalBody">
+                <!-- Rows will be injected here via JS -->
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-between items-center bg-white rounded-b-2xl z-10 shrink-0">
+                <div class="flex flex-col">
+                    <span class="text-xs text-slate-500 font-medium mb-1">ยอดเงินเดือนเฉลี่ย 60 เดือนที่คำนวณได้:</span>
+                    <span class="text-lg font-bold text-ocean-700" id="avg60RunningTotal">0.00 บาท</span>
+                </div>
+                <div class="flex gap-3">
+                    <button type="button" id="btnCancelAvg60Modal" class="px-5 py-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl font-medium transition-colors text-sm">
+                        ยกเลิก
+                    </button>
+                    <button type="button" id="btnSaveAvg60" class="px-5 py-2 bg-ocean-600 hover:bg-ocean-700 text-white rounded-xl font-medium shadow-md shadow-ocean-200 transition-colors flex items-center text-sm">
+                        <i class="fa-solid fa-check mr-2"></i> นำไปใช้
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR USER MANUAL -->
+    <div id="manualModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl flex flex-col max-h-[90vh] transform scale-95 transition-transform duration-300" id="manualModalContent">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-ocean-600 text-white rounded-t-2xl z-10 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-open text-xl"></i>
+                    <h3 class="text-lg font-bold tracking-wide">คู่มือการใช้งานระบบคิดสิทธิราชการ</h3>
+                </div>
+                <button type="button" id="btnCloseManualModal" class="text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Modal Body (Scrollable) -->
+            <div class="px-6 py-5 overflow-y-auto flex-grow bg-slate-50/50 space-y-4 text-sm text-slate-700 leading-relaxed">
+                <!-- Tip Box -->
+                <div class="bg-ocean-50 border-l-4 border-ocean-500 p-3.5 rounded-r-xl text-ocean-900">
+                    <p class="font-semibold text-ocean-800 mb-1"><i class="fa-solid fa-circle-info mr-1.5 text-ocean-600"></i>ข้อแนะนำในการกรอกวันที่</p>
+                    <p class="text-xs sm:text-sm">กรอกเป็นตัวเลข <b>8 หลัก (ววดดปปปป พ.ศ.)</b> เท่านั้น เช่น <code class="bg-white px-1.5 py-0.5 rounded border border-ocean-200 font-mono text-ocean-700">01012537</code> ระบบจะแปลงเป็น <b>1 ม.ค. 37</b> และตรวจสอบความถูกต้องตามปฏิทินให้อัตโนมัติ</p>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-ocean-800 text-base mb-2 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 shrink-0">1</span>
+                        กรอกข้อมูลส่วนตัว
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 pl-1">
+                        <li>เลือก <b>ยศ</b> (ชั้นประทวน หรือ ชั้นสัญญาบัตร)</li>
+                        <li>เลือก <b>เพศ</b> (ทหารชาย หรือ ทหารหญิง)</li>
+                        <li>กรอก <b>วัน/เดือน/ปีเกิด</b> (8 หลัก) ระบบจะคำนวณและแสดง <b>วันเกษียณอายุราชการ</b> ให้ทราบทันที</li>
+                    </ul>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-ocean-800 text-base mb-2 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 shrink-0">2</span>
+                        กรอกข้อมูลวันที่รับราชการ
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 pl-1">
+                        <li>กรอก <b>วันบรรจุเข้ารับราชการ</b> (8 หลัก)</li>
+                        <li>กรอก <b>วันที่ออกจากราชการ</b> (8 หลัก และต้องไม่เกินวันเกษียณฯ)</li>
+                        <li>กรอก <b>วันปลดกองหนุนชั้น 3 ประเภท 1</b> <span class="text-xs text-ocean-600">(กรอกเฉพาะชั้นประทวนชาย)</span></li>
+                    </ul>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-ocean-800 text-base mb-2 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 shrink-0">3</span>
+                        ตรวจสอบระยะเวลาราชการ
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-600 pl-1">
+                        <li><b>เวลาราชการปกติ:</b> เมื่อกรอกวันบรรจุฯ และวันออกฯ ครบ ระบบจะดึงข้อมูลมาคำนวณให้อัตโนมัติ <span class="text-xs text-slate-500">(นับถึงวันก่อนออกจากราชการ 1 วัน)</span></li>
+                        <li><b>เวลาราชการทวีคูณ:</b> ระบบจะตรวจสอบและเพิ่ม <b>ห้วงกฎอัยการศึก</b> ที่ตรงกับช่วงรับราชการให้อัตโนมัติ</li>
+                        <li class="text-xs text-slate-500 list-none pt-1"><i class="fa-solid fa-pen-to-square mr-1 text-ocean-500"></i> <i>หมายเหตุ: สามารถกดปุ่ม <b>"กรอกข้อมูล"</b> ในแต่ละช่อง เพื่อตรวจสอบ แก้ไข หรือเพิ่มห้วงเวลาอื่น (เช่น ไปราชการชายแดน หรือรับราชการไม่ต่อเนื่อง) ได้ตามต้องการ</i></li>
+                    </ul>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-ocean-800 text-base mb-2 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 shrink-0">4</span>
+                        ดูผลการคำนวณสิทธิ
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1 text-slate-600 pl-1">
+                        <li>กดปุ่ม <b>"คำนวณสิทธิ"</b></li>
+                        <li>ระบบจะแสดงผลสรุปอายุ เวลาราชการรวม และสิทธิที่ได้รับ (<b>เบี้ยหวัด / บำเหน็จ / บำเหน็จหรือบำนาญ</b>) พร้อมเหตุผลประกอบ รวมถึงห้วงเวลารับเบี้ยหวัดและสิทธิเมื่อครบกำหนดย้ายประเภท (กรณีได้รับเบี้ยหวัด)</li>
+                    </ul>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-ocean-800 text-base mb-2 flex items-center">
+                        <span class="bg-ocean-100 text-ocean-700 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs mr-2 shrink-0">5</span>
+                        คำนวณจำนวนเงิน (กรณีมีสิทธิ)
+                    </h4>
+                    <ul class="list-disc list-inside space-y-1.5 text-slate-600 pl-1">
+                        <li>เลือกประเภทเงินที่ต้องการรับ <i>(บำเหน็จ หรือ บำนาญ)</i> และเลือก <b>สถานะสมาชิก กบข.</b></li>
+                        <li>กรอกข้อมูลเงินเดือนตามประเภทที่เลือก:
+                            <ul class="list-circle list-inside pl-5 mt-1 space-y-1 text-slate-600">
+                                <li><b>กรณีทั่วไป:</b> กรอกเงินเดือนเดือนสุดท้าย และเงินเพิ่มพิเศษ</li>
+                                <li><b>กรณีรับบำนาญ (สมาชิก กบข.):</b> กดปุ่ม <b>"กรอกข้อมูลเงินเดือน"</b> เพื่อกรอกขั้นเงินเดือนและเงินเพิ่มพิเศษในแต่ละห้วงให้ครบ ระบบจะเฉลี่ย 60 เดือนให้อัตโนมัติ แล้วกด <b>"นำไปใช้"</b></li>
+                            </ul>
+                        </li>
+                        <li>กดปุ่ม <b>"คำนวณเงิน"</b> เพื่อดูยอดเงินที่จะได้รับโดยประมาณ พร้อมเงิน ช.ค.บ. และบำเหน็จดำรงชีพ 15 เท่า (กรณีรับบำนาญ)</li>
+                    </ul>
+                </div>
+
+                <p class="text-center text-xs text-slate-500 pt-1">
+                    หากต้องการล้างข้อมูลเพื่อคำนวณรายการใหม่ ให้กดปุ่ม <b>"เริ่มใหม่"</b> ด้านล่างแบบฟอร์ม
+                </p>
+            </div>
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-slate-100 flex justify-end items-center bg-white rounded-b-2xl z-10 shrink-0">
+                <button type="button" id="btnAcknowledgeManual" class="w-full sm:w-auto px-6 py-2.5 bg-ocean-600 hover:bg-ocean-700 text-white rounded-xl font-semibold shadow-md shadow-ocean-200 transition-colors flex items-center justify-center text-sm">
+                    <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i> ปิดหน้าต่างเพื่อเข้าสู่ระบบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- SweetAlert2 Theme Setup ---
+            const swalApp = Swal.mixin({
+                customClass: {
+                    confirmButton: 'px-6 py-2.5 bg-ocean-600 hover:bg-ocean-700 text-white rounded-xl font-medium shadow-md shadow-ocean-200 transition-colors outline-none',
+                    popup: 'rounded-2xl border border-slate-100 shadow-xl font-sans',
+                    title: 'text-xl font-bold text-slate-800'
+                },
+                buttonsStyling: false
+            });
+
+            // --- Mobile Menu Toggle ---
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                // แก้ปัญหาคลิกซ้อนทับบนมือถือ (Ghost clicks) และบังคับเปิดเมนู
+                mobileMenuBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation(); 
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // ปิดเมนูอัตโนมัติเมื่อแตะพื้นที่อื่นนอกเมนู
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+                
+                // สำหรับมือถือ iOS บางรุ่นที่จับ event click ยาก ให้ใช้ touchstart เสริม
+                mobileMenuBtn.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                }, { passive: false });
+            }
+            
+            const ncoRanks = ['พล.อส.', 'ส.ต.', 'ส.ท.', 'ส.อ.', 'จ.ส.ต.', 'จ.ส.ท.', 'จ.ส.อ.'];
+
+            // --- State For Periods & Results ---
+            const periods = {
+                norm: [{start: '', end: ''}],
+                mult: [{start: '', end: ''}]
+            };
+            const results = {
+                norm: {y: 0, m: 0, d: 0},
+                mult: {y: 0, m: 0, d: 0}
+            };
+            let currentModalType = ''; 
+            
+            // State for Money Calculation
+            let globalFinalYears = 0; 
+            let globalFinalMonths = 0;
+            let globalFinalDays = 0;
+            let globalRightResult = "";
+            
+            // State for 60 Months Average
+            let avg60Periods = [];
+            let lastDischargeDateForAvg60 = "";
+
+            // --- Thai Date Formatter & Parser Logic ---
+            const thaiMonths = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+            function formatThaiDateDisplay(rawStr) {
+                if (!rawStr || rawStr.length !== 8) return rawStr;
+                const d = parseInt(rawStr.substring(0, 2), 10);
+                const m = parseInt(rawStr.substring(2, 4), 10);
+                const y = rawStr.substring(6, 8); 
+                if (m < 1 || m > 12) return rawStr;
+                return `${d} ${thaiMonths[m - 1]} ${y}`;
+            }
+
+            function parseRawToDate(rawStr) {
+                if (!rawStr || rawStr.length !== 8) return null;
+                const d = parseInt(rawStr.substring(0, 2), 10);
+                const m = parseInt(rawStr.substring(2, 4), 10) - 1; 
+                const yBE = parseInt(rawStr.substring(4, 8), 10);
+                const yCE = yBE - 543; 
+                return new Date(yCE, m, d);
+            }
+
+            function isValidThaiDate(rawStr) {
+                if (!rawStr || rawStr.length !== 8) return false;
+                const d = parseInt(rawStr.substring(0, 2), 10);
+                const m = parseInt(rawStr.substring(2, 4), 10);
+                const yBE = parseInt(rawStr.substring(4, 8), 10);
+
+                if (m < 1 || m > 12) return false;
+                if (d < 1 || d > 31) return false;
+
+                const yCE = yBE - 543;
+                // ตรวจสอบจำนวนวันสูงสุดของเดือนนั้นๆ (รองรับปีอธิกสุรทิน / ก.พ. มี 29 วัน)
+                const daysInMonth = new Date(yCE, m, 0).getDate();
+                if (d > daysInMonth) return false;
+
+                return true;
+            }
+
+            function getRetirementDateRaw(rawStr) {
+                if (!rawStr || rawStr.length !== 8) return null;
+                const d = parseInt(rawStr.substring(0, 2), 10);
+                const m = parseInt(rawStr.substring(2, 4), 10);
+                const yBE = parseInt(rawStr.substring(4, 8), 10);
+
+                if (d === 0 || m === 0 || m > 12) return null;
+
+                let retireYear = yBE + 60;
+                if (m > 10 || (m === 10 && d >= 2)) {
+                    retireYear = yBE + 61;
+                }
+                return `0110${retireYear}`; 
+            }
+
+            function getDaysInMonth(year, month) {
+                return new Date(year, month + 1, 0).getDate();
+            }
+
+            // --- คำนวณวันเกษียณอายุราชการ ---
+            function calculateRetirementDate(rawStr) {
+                const retireRaw = getRetirementDateRaw(rawStr);
+                if (!retireRaw) return null;
+                const yBE = retireRaw.substring(4, 8);
+                return `1 ต.ค. ${yBE}`;
+            }
+
+            // Function ตรวจสอบเงื่อนไขวันออกแบบ Real-time หากมีการแก้ไขหน้าหลัก
+            function checkDischargeDateAgainstNorm(ddRaw) {
+                if (!ddRaw || ddRaw.length !== 8) return;
+                
+                let hasValidNormPeriod = periods.norm.some(p => p.end && p.end.length === 8);
+                if (!hasValidNormPeriod) return;
+
+                const dischargeDate = parseRawToDate(ddRaw);
+                let maxAllowedEndDateForNorm = new Date(dischargeDate);
+                maxAllowedEndDateForNorm.setDate(maxAllowedEndDateForNorm.getDate() - 1);
+                maxAllowedEndDateForNorm.setHours(0,0,0,0);
+
+                let isNormExceed = false;
+                let hasValidEnd = false;
+
+                periods.norm.forEach(p => {
+                    if (p.end && p.end.length === 8) {
+                        let ed = parseRawToDate(p.end);
+                        ed.setHours(0,0,0,0);
+                        if (ed.getTime() > maxAllowedEndDateForNorm.getTime()) {
+                            isNormExceed = true;
+                        }
+                        if (ed.getTime() === maxAllowedEndDateForNorm.getTime()) {
+                            hasValidEnd = true;
+                        }
+                    }
+                });
+                
+                if (isNormExceed || !hasValidEnd) {
+                    swalApp.fire({
+                        icon: 'warning',
+                        title: 'ข้อมูลห้วงเวลาผิดเงื่อนไข',
+                        html: 'วันที่ออกจากราชการที่แก้ไขใหม่ ทำให้ห้วงเวลาราชการปกติผิดเงื่อนไข<br><br><span class="text-sm text-slate-500">(วันสิ้นสุดเวลาราชการปกติห้วงใดห้วงนึงต้องก่อนวันออกจากราชการ 1 วันเสมอ เช่น ออกราชการ 1 ต.ค. ต้องสิ้นสุด 30 ก.ย.)</span><br><br>กรุณากดปุ่ม <b>"กรอกข้อมูล"</b> เวลาราชการปกติเพื่อแก้ไขใหม่',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    
+                    const btnOpenNorm = document.getElementById('btnOpenNorm');
+                    btnOpenNorm.classList.replace('bg-ocean-100', 'bg-red-100');
+                    btnOpenNorm.classList.replace('text-ocean-700', 'text-red-600');
+                    btnOpenNorm.classList.add('ring-2', 'ring-red-500');
+                    
+                    setTimeout(() => {
+                        btnOpenNorm.classList.replace('bg-red-100', 'bg-ocean-100');
+                        btnOpenNorm.classList.replace('text-red-600', 'text-ocean-700');
+                        btnOpenNorm.classList.remove('ring-2', 'ring-red-500');
+                    }, 3000);
+
+                    const resultCard = document.getElementById('resultCard');
+                    if (!resultCard.classList.contains('hidden')) {
+                        resultCard.classList.add('opacity-0', 'translate-y-4');
+                        resultCard.classList.remove('opacity-100', 'translate-y-0');
+                        setTimeout(() => {
+                            resultCard.classList.add('hidden');
+                        }, 500);
+                    }
+                }
+            }
+
+            // Function เติมห้วงเวลาราชการปกติให้อัตโนมัติ (วันบรรจุ -> ก่อนวันออก 1 วัน)
+            function autoFillNormPeriod() {
+                const edRaw = document.getElementById('enlistmentDate').dataset.raw;
+                const ddRaw = document.getElementById('dischargeDate').dataset.raw;
+
+                if (edRaw && edRaw.length === 8 && ddRaw && ddRaw.length === 8) {
+                    const eDate = parseRawToDate(edRaw);
+                    const dDate = parseRawToDate(ddRaw);
+
+                    if (eDate <= dDate) {
+                        const endDate = new Date(dDate);
+                        endDate.setDate(endDate.getDate() - 1); // หักออก 1 วัน
+                        
+                        const endRaw = dateToRaw(endDate);
+                        
+                        // แทนที่ข้อมูลลงใน State ของระบบ
+                        periods.norm = [{ start: edRaw, end: endRaw }];
+                        
+                        // คำนวณเป็น ปี เดือน วัน
+                        let parsedPeriods = [{ start: eDate, end: endDate }];
+                        let calcRes = calculateYMDFromParsed(parsedPeriods);
+                        
+                        results.norm = { y: calcRes.y, m: calcRes.m, d: calcRes.d };
+                        document.getElementById('normDisplay').innerText = `${calcRes.y} ปี ${calcRes.m} เดือน ${calcRes.d} วัน`;
+                        
+                        // สร้าง Effect Highlight ที่กล่องเพื่อบอกผู้ใช้ว่ากรอกให้แล้ว
+                        const normBox = document.getElementById('normDisplay').closest('.bg-slate-50');
+                        if (normBox) {
+                            normBox.classList.remove('bg-slate-50', 'border-slate-200');
+                            normBox.classList.add('bg-sky-50', 'border-sky-300', 'ring-2', 'ring-sky-200', 'transition-all', 'duration-500');
+                            setTimeout(() => {
+                                normBox.classList.remove('bg-sky-50', 'border-sky-300', 'ring-2', 'ring-sky-200');
+                                normBox.classList.add('bg-slate-50', 'border-slate-200');
+                            }, 1500);
+                        }
+                        
+                        // ตัดห้วงทวีคูณอัตโนมัติ (ถ้าเข้าเงื่อนไขกฎอัยการศึก)
+                        autoPopulateMultiplierPeriods(calcRes.mergedPeriods);
+                    }
+                }
+            }
+
+            // --- STREAMING_CHUNK:Adding input listeners for dates... ---
+            // --- Handling Main Form Inputs ---
+            const mainDateInputIds = ['birthDate', 'enlistmentDate', 'dischargeDate', 'reserveDate'];
+            
+            mainDateInputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+
+                el.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '');
+                });
+
+                el.addEventListener('focus', function() {
+                    if (this.dataset.raw) this.value = this.dataset.raw;
+                });
+
+                el.addEventListener('blur', function() {
+                    const val = this.value;
+                    if (val.length === 8) {
+                        if (!isValidThaiDate(val)) {
+                            swalApp.fire({
+                                icon: 'error',
+                                title: 'วันที่ไม่ถูกต้อง',
+                                text: 'กรุณากรอกวันที่ให้ถูกต้องตามปฏิทิน (จำนวนวันต้องสอดคล้องกับเดือนและปีที่ระบุ)',
+                                confirmButtonText: 'ตกลง'
+                            });
+                            this.value = '';
+                            this.dataset.raw = '';
+                            this.classList.add('border-red-500');
+                            if (this.id === 'birthDate') document.getElementById('retirementDateDisplay').classList.add('hidden');
+                            return;
+                        }
+
+                        // ตรวจสอบวันออกจากราชการต้องไม่เกินวันเกษียณ
+                        if (this.id === 'dischargeDate') {
+                            const bdRaw = document.getElementById('birthDate')?.dataset.raw;
+                            if (bdRaw && bdRaw.length === 8 && isValidThaiDate(bdRaw)) {
+                                const retireRaw = getRetirementDateRaw(bdRaw);
+                                if (retireRaw && parseRawToDate(val) > parseRawToDate(retireRaw)) {
+                                    swalApp.fire({
+                                        icon: 'warning',
+                                        title: 'วันที่ออกจากราชการเกินกำหนด',
+                                        text: `วันที่ออกจากราชการต้องไม่เกินวันเกษียณอายุราชการ (${formatThaiDateDisplay(retireRaw)})`,
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                    this.value = '';
+                                    this.dataset.raw = '';
+                                    this.classList.add('border-red-500');
+                                    return;
+                                }
+                            }
+                        }
+
+                        this.dataset.raw = val;
+                        this.value = formatThaiDateDisplay(val);
+                        this.classList.remove('border-red-500');
+
+                        // ตรวจสอบเพื่อดึงวันบรรจุและวันออก ไปเติมในเวลาราชการปกติให้อัตโนมัติ
+                        if (this.id === 'enlistmentDate' || this.id === 'dischargeDate') {
+                            const edRaw = document.getElementById('enlistmentDate')?.dataset.raw;
+                            const ddRaw = document.getElementById('dischargeDate')?.dataset.raw;
+                            
+                            if (edRaw && edRaw.length === 8 && ddRaw && ddRaw.length === 8) {
+                                autoFillNormPeriod();
+                            } else if (this.id === 'dischargeDate' && ddRaw && ddRaw.length === 8) {
+                                checkDischargeDateAgainstNorm(ddRaw);
+                            }
+                        }
+                        
+                        // ตรวจสอบและแสดงวันเกษียณอายุราชการ
+                        if (this.id === 'birthDate') {
+                            const retireStr = calculateRetirementDate(val);
+                            const retireDisplay = document.getElementById('retirementDateDisplay');
+                            if (retireStr && retireDisplay) {
+                                retireDisplay.innerHTML = `<i class="fa-solid fa-flag-checkered mr-1 text-ocean-500"></i> ครบกำหนดเกษียณอายุราชการวันที่ <span class="font-bold">${retireStr}</span>`;
+                                retireDisplay.classList.remove('hidden');
+                            }
+
+                            // ตรวจสอบกรณีเปลี่ยนวันเกิด แล้วทำให้วันออกแบบเดิมล้ำเส้นวันเกษียณ
+                            const ddRaw = document.getElementById('dischargeDate')?.dataset.raw;
+                            if (ddRaw && ddRaw.length === 8 && isValidThaiDate(ddRaw)) {
+                                const retireRaw = getRetirementDateRaw(val);
+                                if (retireRaw && parseRawToDate(ddRaw) > parseRawToDate(retireRaw)) {
+                                    swalApp.fire({
+                                        icon: 'warning',
+                                        title: 'วันที่ออกจากราชการเกินกำหนด',
+                                        text: `วันที่ออกจากราชการที่ระบุไว้ เกินกว่าวันเกษียณอายุราชการใหม่ (${formatThaiDateDisplay(retireRaw)}) กรุณาแก้ไขวันที่ออกจากราชการ`,
+                                        confirmButtonText: 'ตกลง'
+                                    });
+                                    const ddEl = document.getElementById('dischargeDate');
+                                    ddEl.value = '';
+                                    ddEl.dataset.raw = '';
+                                    ddEl.classList.add('border-red-500');
+                                }
+                            }
+                        }
+                    } else if (val.length > 0) {
+                        this.classList.add('border-red-500'); 
+                        if (this.id === 'birthDate') document.getElementById('retirementDateDisplay').classList.add('hidden');
+                    } else {
+                        this.dataset.raw = ""; 
+                        this.classList.remove('border-red-500');
+                        if (this.id === 'birthDate') document.getElementById('retirementDateDisplay').classList.add('hidden');
+                    }
+                });
+            });
+
+            // --- STREAMING_CHUNK:Setting up time period modals... ---
+            // --- MODAL LOGIC & ERRORS (For Time Periods) ---
+            const periodModal = document.getElementById('periodModal');
+            const periodModalContent = document.getElementById('periodModalContent');
+            const modalBody = document.getElementById('modalBody');
+            
+            const modalErrorAlert = document.getElementById('modalErrorAlert');
+            const modalErrorText = document.getElementById('modalErrorText');
+
+            function showModalError(message) {
+                modalErrorText.innerText = message;
+                modalErrorAlert.classList.remove('hidden');
+            }
+
+            function hideModalError() {
+                modalErrorAlert.classList.add('hidden');
+                modalErrorText.innerText = '';
+            }
+
+            document.getElementById('btnOpenNorm').addEventListener('click', () => openModal('norm'));
+            document.getElementById('btnOpenMult').addEventListener('click', () => openModal('mult'));
+            document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+            document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+            document.getElementById('btnAddPeriodRow').addEventListener('click', addPeriodRow);
+            document.getElementById('btnSavePeriod').addEventListener('click', calculateAndSavePeriods);
+
+            function openModal(type) {
+                currentModalType = type;
+                hideModalError(); 
+                document.getElementById('modalTitle').innerText = type === 'norm' ? 'กรอกข้อมูลเวลาราชการปกติ' : 'กรอกข้อมูลเวลาราชการทวีคูณ';
+                
+                if (periods[currentModalType].length === 0) {
+                    periods[currentModalType].push({start: '', end: ''});
+                }
+                
+                renderModalRows();
+
+                periodModal.classList.remove('hidden');
+                void periodModal.offsetWidth;
+                periodModal.classList.remove('opacity-0');
+                periodModalContent.classList.remove('scale-95');
+                periodModalContent.classList.add('scale-100');
+            }
+
+            function closeModal() {
+                periodModal.classList.add('opacity-0');
+                periodModalContent.classList.remove('scale-100');
+                periodModalContent.classList.add('scale-95');
+                hideModalError();
+                setTimeout(() => {
+                    periodModal.classList.add('hidden');
+                }, 300);
+            }
+
+            function addPeriodRow() {
+                hideModalError();
+                periods[currentModalType].push({start: '', end: ''});
+                renderModalRows();
+                setTimeout(() => {
+                    modalBody.scrollTop = modalBody.scrollHeight;
+                }, 50);
+            }
+
+            window.removePeriodRow = function(index) {
+                hideModalError();
+                periods[currentModalType].splice(index, 1);
+                if(periods[currentModalType].length === 0) {
+                    periods[currentModalType].push({start: '', end: ''});
+                }
+                renderModalRows();
+            };
+
+            function renderModalRows() {
+                modalBody.innerHTML = '';
+                periods[currentModalType].forEach((period, i) => {
+                    const row = document.createElement('div');
+                    row.className = "flex gap-4 items-end mb-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative";
+                    
+                    const deleteBtnHtml = i > 0 || periods[currentModalType].length > 1 
+                        ? `<button type="button" onclick="removePeriodRow(${i})" class="absolute -top-3 -right-3 bg-red-100 text-red-500 rounded-full w-7 h-7 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors shadow-sm"><i class="fa-solid fa-minus text-xs"></i></button>` 
+                        : '';
+
+                    row.innerHTML = `
+                        ${deleteBtnHtml}
+                        <div class="flex-1">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">วันเริ่ม (พ.ศ.)</label>
+                            <input type="text" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป"
+                                class="modal-date-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-ocean-500 outline-none text-sm transition-colors"
+                                data-index="${i}" data-field="start" data-raw="${period.start}" value="${formatThaiDateDisplay(period.start)}">
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">วันสิ้นสุด (พ.ศ.)</label>
+                            <input type="text" inputmode="numeric" maxlength="8" placeholder="ววดดปปปป"
+                                class="modal-date-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-ocean-500 outline-none text-sm transition-colors"
+                                data-index="${i}" data-field="end" data-raw="${period.end}" value="${formatThaiDateDisplay(period.end)}">
+                        </div>
+                    `;
+                    modalBody.appendChild(row);
+                });
+            }
+
+            document.addEventListener('input', e => {
+                if(e.target.classList.contains('modal-date-input')) {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                    hideModalError(); 
+                }
+            });
+
+            document.addEventListener('focusin', e => {
+                if(e.target.classList.contains('modal-date-input')) {
+                    if (e.target.dataset.raw) e.target.value = e.target.dataset.raw;
+                }
+            });
+
+            document.addEventListener('focusout', e => {
+                if(e.target.classList.contains('modal-date-input')) {
+                    const val = e.target.value;
+                    const index = e.target.dataset.index;
+                    const field = e.target.dataset.field;
+
+                    if (val.length === 8) {
+                        if (!isValidThaiDate(val)) {
+                            showModalError(`วันที่ระบุไม่ถูกต้องตามปฏิทิน`);
+                            e.target.classList.add('border-red-500');
+                            periods[currentModalType][index][field] = val; 
+                            return;
+                        }
+
+                        e.target.dataset.raw = val;
+                        e.target.value = formatThaiDateDisplay(val);
+                        e.target.classList.remove('border-red-500');
+                        periods[currentModalType][index][field] = val; 
+                    } else if (val.length > 0) {
+                        e.target.classList.add('border-red-500');
+                        periods[currentModalType][index][field] = val; 
+                    } else {
+                        e.target.dataset.raw = "";
+                        e.target.classList.remove('border-red-500');
+                        periods[currentModalType][index][field] = ""; 
+                    }
+                }
+            });
+
+            // --- STREAMING_CHUNK:Calculating time periods intersection... ---
+            function calculateAndSavePeriods() {
+                hideModalError();
+                
+                let totalY = 0, totalM = 0, totalD = 0;
+                const currentData = periods[currentModalType];
+                let parsedPeriods = [];
+
+                let minNormDate = null;
+                let maxNormDate = null;
+                
+                if (currentModalType === 'mult') {
+                    let hasNorm = false;
+                    for (let j = 0; j < periods.norm.length; j++) {
+                        const np = periods.norm[j];
+                        if (np.start && np.end && np.start.length === 8 && np.end.length === 8) {
+                            const ns = parseRawToDate(np.start);
+                            const ne = parseRawToDate(np.end);
+                            if (ns && ne && ns <= ne) {
+                                hasNorm = true;
+                                if (!minNormDate || ns < minNormDate) minNormDate = ns;
+                                if (!maxNormDate || ne > maxNormDate) maxNormDate = ne;
+                            }
+                        }
+                    }
+                    
+                    if (!hasNorm && currentData.some(p => p.start || p.end)) {
+                        showModalError('กรุณากรอก "เวลาราชการปกติ" ให้เรียบร้อยก่อนทำการเพิ่มเวลาราชการทวีคูณ');
+                        return;
+                    }
+                }
+
+                let maxAllowedEndDateForNorm = null;
+                if (currentModalType === 'norm') {
+                    const ddRaw = document.getElementById('dischargeDate').dataset.raw;
+                    if (ddRaw && ddRaw.length === 8) {
+                        maxAllowedEndDateForNorm = parseRawToDate(ddRaw);
+                        maxAllowedEndDateForNorm.setDate(maxAllowedEndDateForNorm.getDate() - 1);
+                        maxAllowedEndDateForNorm.setHours(0,0,0,0);
+                    }
+                }
+
+                let hasValidEndForNorm = false;
+
+                // 1. ดึงข้อมูล ตรวจสอบความถูกต้อง และแปลงเป็น Date Object
+                for (let i = 0; i < currentData.length; i++) {
+                    const p = currentData[i];
+                    if (!p.start && !p.end) continue;
+
+                    if (p.start.length !== 8 || p.end.length !== 8) {
+                        showModalError(`ช่วงเวลาที่ ${i+1}: กรุณากรอกวันที่ให้ครบ 8 หลัก (ววดดปปปป)`);
+                        return;
+                    }
+
+                    if (!isValidThaiDate(p.start) || !isValidThaiDate(p.end)) {
+                        showModalError(`ช่วงเวลาที่ ${i+1}: กรุณาระบุวันที่ให้ถูกต้องตามปฏิทิน`);
+                        return;
+                    }
+
+                    const startDate = parseRawToDate(p.start);
+                    const endDate = parseRawToDate(p.end);
+
+                    if (endDate < startDate) {
+                        showModalError(`ช่วงเวลาที่ ${i+1}: วันสิ้นสุดต้องมากกว่าหรือเท่ากับวันเริ่ม`);
+                        return;
+                    }
+
+                    if (currentModalType === 'mult' && minNormDate && maxNormDate) {
+                        if (startDate < minNormDate || endDate > maxNormDate) {
+                            showModalError(`ช่วงเวลาที่ ${i+1}: ตรวจสอบห้วงเวลา (ต้องไม่เริ่มก่อนหรือหลังเวลาราชการปกติ)`);
+                            return;
+                        }
+                    }
+
+                    if (currentModalType === 'norm' && maxAllowedEndDateForNorm) {
+                        let ed = new Date(endDate);
+                        ed.setHours(0,0,0,0);
+                        
+                        if (ed.getTime() > maxAllowedEndDateForNorm.getTime()) {
+                            showModalError(`ช่วงเวลาที่ ${i+1}: วันสิ้นสุดต้องไม่เกินวันก่อนออกจากราชการ`);
+                            return;
+                        }
+                        
+                        if (ed.getTime() === maxAllowedEndDateForNorm.getTime()) {
+                            hasValidEndForNorm = true;
+                        }
+                    }
+
+                    parsedPeriods.push({ start: startDate, end: endDate });
+                }
+
+                if (parsedPeriods.length === 0 && currentData.length > 0) {
+                     results[currentModalType] = { y: 0, m: 0, d: 0 };
+                     document.getElementById(`${currentModalType}Display`).innerText = `0 ปี 0 เดือน 0 วัน`;
+                     closeModal();
+                     return;
+                }
+
+                if (currentModalType === 'norm' && maxAllowedEndDateForNorm && parsedPeriods.length > 0) {
+                    if (!hasValidEndForNorm) {
+                        showModalError(`ตรวจสอบห้วงเวลา: วันสิ้นสุดเวลาราชการปกติห้วงใดห้วงนึงต้องก่อนวันออกจากราชการ 1 วันเสมอ (เช่น ออกราชการ 1 ต.ค. ต้องสิ้นสุด 30 ก.ย.)`);
+                        return;
+                    }
+                }
+
+                parsedPeriods.sort((a, b) => a.start - b.start);
+
+                let calcRes = calculateYMDFromParsed(parsedPeriods);
+
+                results[currentModalType] = { y: calcRes.y, m: calcRes.m, d: calcRes.d };
+                document.getElementById(`${currentModalType}Display`).innerText = `${calcRes.y} ปี ${calcRes.m} เดือน ${calcRes.d} วัน`;
+                
+                // --- ระบบเพิ่มเวลาราชการทวีคูณอัตโนมัติ (ห้วงกฎอัยการศึก) ---
+                if (currentModalType === 'norm') {
+                    autoPopulateMultiplierPeriods(calcRes.mergedPeriods);
+                }
+
+                closeModal();
+            }
+
+            // ฟังก์ชันคำนวณ ปี เดือน วัน (แยกออกมาเพื่อให้เรียกใช้ซ้ำได้)
+            function calculateYMDFromParsed(parsedPeriods) {
+                let mergedPeriods = [];
+                if (parsedPeriods.length > 0) {
+                    mergedPeriods.push({ start: parsedPeriods[0].start, end: parsedPeriods[0].end });
+                    
+                    for (let i = 1; i < parsedPeriods.length; i++) {
+                        let current = parsedPeriods[i];
+                        let lastMerged = mergedPeriods[mergedPeriods.length - 1];
+
+                        let currentStartDay = new Date(current.start);
+                        currentStartDay.setHours(0,0,0,0);
+                        let lastMergedEndDay = new Date(lastMerged.end);
+                        lastMergedEndDay.setHours(0,0,0,0);
+
+                        let nextDayAfterLastEnd = new Date(lastMergedEndDay);
+                        nextDayAfterLastEnd.setDate(nextDayAfterLastEnd.getDate() + 1);
+
+                        if (currentStartDay <= lastMergedEndDay || currentStartDay.getTime() === nextDayAfterLastEnd.getTime()) {
+                            if (current.end > lastMerged.end) {
+                                lastMerged.end = current.end;
+                            }
+                        } else {
+                            mergedPeriods.push({ start: current.start, end: current.end });
+                        }
+                    }
+                }
+
+                let totalY = 0, totalM = 0, totalD = 0;
+                for (let i = 0; i < mergedPeriods.length; i++) {
+                    const start = mergedPeriods[i].start;
+                    const end = mergedPeriods[i].end;
+
+                    let y1 = start.getFullYear();
+                    let m1 = start.getMonth();
+                    let d1 = start.getDate();
+
+                    let y2 = end.getFullYear();
+                    let m2 = end.getMonth();
+                    let d2 = end.getDate();
+
+                    if (y1 === y2 && m1 === m2) {
+                        let days = d2 - d1 + 1;
+                        if (d1 === 1 && d2 === getDaysInMonth(y1, m1)) {
+                            totalM += 1; 
+                        } else {
+                            totalD += days;
+                        }
+                    } else {
+                        let daysInStartMonth = getDaysInMonth(y1, m1);
+                        if (d1 === 1) {
+                            totalM += 1; 
+                        } else {
+                            totalD += (daysInStartMonth - d1 + 1);
+                        }
+
+                        let daysInEndMonth = getDaysInMonth(y2, m2);
+                        if (d2 === daysInEndMonth) {
+                            totalM += 1; 
+                        } else {
+                            totalD += d2;
+                        }
+
+                        let monthsBetween = (y2 * 12 + m2) - (y1 * 12 + m1) - 1;
+                        if (monthsBetween > 0) {
+                            totalM += monthsBetween;
+                        }
+                    }
+                }
+
+                if (totalD >= 30) {
+                    totalM += Math.floor(totalD / 30);
+                    totalD = totalD % 30;
+                }
+                if (totalM >= 12) {
+                    totalY += Math.floor(totalM / 12);
+                    totalM = totalM % 12;
+                }
+                
+                return { y: totalY, m: totalM, d: totalD, mergedPeriods: mergedPeriods };
+            }
+
+            // แปลง Date เป็น String (ววดดปปปป)
+            function dateToRaw(d) {
+                let dd = String(d.getDate()).padStart(2, '0');
+                let mm = String(d.getMonth() + 1).padStart(2, '0');
+                let yyyy = String(d.getFullYear() + 543);
+                return dd + mm + yyyy;
+            }
+
+            // ตัดห้วงทวีคูณอัตโนมัติ
+            function autoPopulateMultiplierPeriods(mergedNormPeriods) {
+                // ฐานข้อมูลห้วงกฎอัยการศึกมาตรฐาน
+                const standardMultPeriods = [
+                    { start: "23022534", end: "02052534" }, // 23 ก.พ. 34 - 2 พ.ค. 34
+                    { start: "19092549", end: "26012550" }, // 19 ก.ย. 49 - 26 ม.ค. 50
+                    { start: "20052557", end: "01042558" }  // 20 พ.ค. 57 - 1 เม.ย. 58
+                ];
+
+                let autoMultPeriods = [];
+
+                // หาช่วงเวลาที่ทับซ้อนกันระหว่าง เวลาราชการปกติ กับ ห้วงกฎอัยการศึก
+                standardMultPeriods.forEach(std => {
+                    let stdStart = parseRawToDate(std.start);
+                    let stdEnd = parseRawToDate(std.end);
+                    
+                    mergedNormPeriods.forEach(norm => {
+                        let overlapStart = new Date(Math.max(stdStart.getTime(), norm.start.getTime()));
+                        let overlapEnd = new Date(Math.min(stdEnd.getTime(), norm.end.getTime()));
+                        
+                        if (overlapStart <= overlapEnd) {
+                            autoMultPeriods.push({
+                                start: dateToRaw(overlapStart),
+                                end: dateToRaw(overlapEnd)
+                            });
+                        }
+                    });
+                });
+
+                if (autoMultPeriods.length > 0) {
+                    let newMultPeriods = [...periods.mult];
+                    let addedCount = 0;
+                    
+                    // ลบแถวที่ว่างเปล่าออก (ถ้ามี)
+                    if (newMultPeriods.length === 1 && newMultPeriods[0].start === '' && newMultPeriods[0].end === '') {
+                        newMultPeriods = [];
+                    }
+                    
+                    // เพิ่มห้วงใหม่เข้าไป (ตรวจสอบว่ายังไม่มีข้อมูลซ้ำ)
+                    autoMultPeriods.forEach(autoP => {
+                        let exists = newMultPeriods.some(p => p.start === autoP.start && p.end === autoP.end);
+                        if (!exists) {
+                            newMultPeriods.push(autoP);
+                            addedCount++;
+                        }
+                    });
+                    
+                    if (newMultPeriods.length === 0) {
+                        newMultPeriods.push({start: '', end: ''});
+                    } else {
+                        // เรียงวันที่ใหม่
+                        newMultPeriods.sort((a, b) => parseRawToDate(a.start) - parseRawToDate(b.start));
+                    }
+
+                    // ถ้ามีการเพิ่มข้อมูลใหม่เข้าไป ให้บันทึกและคำนวณผลใหม่
+                    if (addedCount > 0) {
+                        periods.mult = newMultPeriods;
+                        
+                        let parsedMult = [];
+                        periods.mult.forEach(p => {
+                            if (p.start && p.end && p.start.length === 8 && p.end.length === 8) {
+                                parsedMult.push({ start: parseRawToDate(p.start), end: parseRawToDate(p.end) });
+                            }
+                        });
+                        
+                        if (parsedMult.length > 0) {
+                             parsedMult.sort((a, b) => a.start - b.start);
+                             let calcMultRes = calculateYMDFromParsed(parsedMult);
+                             results.mult = { y: calcMultRes.y, m: calcMultRes.m, d: calcMultRes.d };
+                             document.getElementById('multDisplay').innerText = `${calcMultRes.y} ปี ${calcMultRes.m} เดือน ${calcMultRes.d} วัน`;
+                        }
+
+                        // แสดงข้อความแจ้งเตือนผู้ใช้เมื่อหน้าต่างโหลดเสร็จ
+                        setTimeout(() => {
+                            swalApp.fire({
+                                icon: 'success',
+                                title: 'เพิ่มเวลาราชการทวีคูณอัตโนมัติ',
+                                html: `ระบบตรวจสอบพบการรับราชการตรงกับ <b>"ห้วงประกาศกฎอัยการศึก"</b><br>และได้ทำการเพิ่มข้อมูลใน "เวลาราชการทวีคูณ" ให้อัตโนมัติจำนวน <b>${addedCount}</b> ห้วง<br><br><span class="text-sm text-slate-500">(ท่านสามารถกดปุ่มกรอกข้อมูล เพื่อดูรายละเอียด แก้ไข หรือเพิ่มห้วงราชการชายแดนอื่นๆ ได้ตามปกติ)</span>`,
+                                confirmButtonText: 'รับทราบ'
+                            });
+                        }, 400);
+                    }
+                }
+            }
+
+            // ==========================================
+            // --- ระบบจัดการ Modal 60 เดือน (กบข.) ---
+            // ==========================================
+            const avg60Modal = document.getElementById('avg60Modal');
+            const avg60ModalContent = document.getElementById('avg60ModalContent');
+            const avg60ModalBody = document.getElementById('avg60ModalBody');
+
+            document.getElementById('btnOpenAvg60Modal').addEventListener('click', openAvg60Modal);
+            document.getElementById('btnCloseAvg60Modal').addEventListener('click', closeAvg60Modal);
+            document.getElementById('btnCancelAvg60Modal').addEventListener('click', closeAvg60Modal);
+            document.getElementById('btnSaveAvg60').addEventListener('click', saveAvg60Salary);
+
+            function openAvg60Modal() {
+                const ddRaw = document.getElementById('dischargeDate').dataset.raw;
+                if (!ddRaw || ddRaw.length !== 8) {
+                    swalApp.fire({
+                        icon: 'warning',
+                        title: 'ไม่พบวันที่ออกจากราชการ',
+                        text: 'กรุณากรอก "วันที่ออกจากราชการ" ในส่วนข้อมูลวันเวลาให้เรียบร้อยก่อน เพื่อใช้เป็นจุดเริ่มต้นในการกางปฏิทินย้อนหลัง 60 เดือน',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    return;
+                }
+
+                // สร้าห้วงเวลาใหม่ก็ต่อเมื่อวันออกเปลี่ยนไป หรือยังไม่เคยสร้าง
+                if (lastDischargeDateForAvg60 !== ddRaw || avg60Periods.length === 0) {
+                    generate60MonthsPeriods(ddRaw);
+                    lastDischargeDateForAvg60 = ddRaw;
+                }
+
+                renderAvg60Rows();
+                calculateAvg60Total();
+
+                avg60Modal.classList.remove('hidden');
+                void avg60Modal.offsetWidth;
+                avg60Modal.classList.remove('opacity-0');
+                avg60ModalContent.classList.remove('scale-95');
+                avg60ModalContent.classList.add('scale-100');
+            }
+
+            function closeAvg60Modal() {
+                avg60Modal.classList.add('opacity-0');
+                avg60ModalContent.classList.remove('scale-100');
+                avg60ModalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    avg60Modal.classList.add('hidden');
+                }, 300);
+            }
+
+            function generate60MonthsPeriods(ddRaw) {
+                const dischargeDate = parseRawToDate(ddRaw);
+                let currentEnd = new Date(dischargeDate);
+                currentEnd.setDate(currentEnd.getDate() - 1);
+
+                avg60Periods = [];
+                let remainingMonths = 60; // กำหนดเป้าหมายรวม 60 เดือนพอดี
+
+                while (remainingMonths > 0) {
+                    let year = currentEnd.getFullYear();
+                    let bOct = new Date(year, 9, 1);     // 1 ต.ค.
+                    let bApr = new Date(year, 3, 1);     // 1 เม.ย.
+                    let bOctPrev = new Date(year - 1, 9, 1); // 1 ต.ค. ปีก่อนหน้า
+
+                    let boundary = null;
+                    let label = "";
+
+                    // หาจุดตัดรอบเงินเดือนที่ใกล้ที่สุดก่อนวัน currentEnd
+                    if (currentEnd >= bOct) {
+                        boundary = bOct;
+                        label = `ขั้นเงินเดือน 1 ต.ค. ${year + 543}`;
+                    } else if (currentEnd >= bApr) {
+                        boundary = bApr;
+                        label = `ขั้นเงินเดือน 1 เม.ย. ${year + 543}`;
+                    } else {
+                        boundary = bOctPrev;
+                        label = `ขั้นเงินเดือน 1 ต.ค. ${year - 1 + 543}`;
+                    }
+
+                    // คำนวณจำนวนเดือน
+                    let m1 = boundary.getFullYear() * 12 + boundary.getMonth();
+                    let m2 = currentEnd.getFullYear() * 12 + currentEnd.getMonth();
+                    let exactMonths = m2 - m1;
+                    
+                    let allocatedMonths = 0;
+                    let isFullHalfYear = false;
+
+                    // เช็คว่าเป็นห้วงเต็ม 6 เดือนหรือไม่ (1 เม.ย.-30 ก.ย. หรือ 1 ต.ค.-31 มี.ค.)
+                    if (boundary.getMonth() === 3 && currentEnd.getMonth() === 8 && currentEnd.getDate() === 30) {
+                        isFullHalfYear = true;
+                    } else if (boundary.getMonth() === 9 && currentEnd.getMonth() === 2 && currentEnd.getDate() === 31) {
+                        isFullHalfYear = true;
+                    }
+                    
+                    if (isFullHalfYear) {
+                        allocatedMonths = 6;
+                    } else {
+                        allocatedMonths = exactMonths;
+                        // หากมีเศษวัน (ไม่ครบเดือน) ให้นับเป็น 1 เดือน
+                        if (currentEnd.getDate() > 0) {
+                            allocatedMonths += 1;
+                        }
+                    }
+
+                    // จำกัดยอดรวมไม่ให้เกิน 60 เดือน
+                    if (allocatedMonths > remainingMonths) {
+                        allocatedMonths = remainingMonths;
+                    }
+
+                    avg60Periods.push({
+                        label: label,
+                        months: allocatedMonths,
+                        salary: '',
+                        extraSalary: ''
+                    });
+
+                    remainingMonths -= allocatedMonths;
+
+                    // เลื่อนวันที่สิ้นสุดของห้วงถัดไป เป็นวันก่อนหน้า boundary
+                    currentEnd = new Date(boundary);
+                    currentEnd.setDate(currentEnd.getDate() - 1);
+                }
+            }
+
+            function renderAvg60Rows() {
+                avg60ModalBody.innerHTML = '';
+                avg60Periods.forEach((p, i) => {
+                    const row = document.createElement('div');
+                    row.className = "flex flex-col sm:flex-row gap-4 items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-colors hover:border-ocean-300";
+                    row.innerHTML = `
+                        <div class="flex-1 w-full sm:w-1/3">
+                            <div class="text-sm font-bold text-ocean-800 mb-1"><i class="fa-solid fa-clock-rotate-left mr-1 opacity-50"></i> ห้วงที่ ${avg60Periods.length - i}</div>
+                            <div class="text-[15px] text-slate-700 font-medium">${p.label} <span class="text-sm text-ocean-600 bg-ocean-50 px-2 py-0.5 rounded ml-2 border border-ocean-100">(${p.months} เดือน)</span></div>
+                        </div>
+                        <div class="w-full sm:w-1/3 shrink-0">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">เงินเดือน (บาท)</label>
+                            <input type="number" min="0" placeholder="0" class="avg60-salary-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:bg-white outline-none text-sm font-medium transition-colors" data-index="${i}" data-field="salary" value="${p.salary}">
+                        </div>
+                        <div class="w-full sm:w-1/3 shrink-0">
+                            <label class="block text-xs font-semibold text-slate-500 mb-1">เงินเพิ่มพิเศษ (บาท)</label>
+                            <input type="number" min="0" placeholder="0" class="avg60-salary-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-lg focus:ring-2 focus:ring-ocean-500 focus:bg-white outline-none text-sm font-medium transition-colors" data-index="${i}" data-field="extraSalary" value="${p.extraSalary || ''}">
+                        </div>
+                    `;
+                    avg60ModalBody.appendChild(row);
+                });
+                
+                // ผูก Event ให้คำนวณสดขณะพิมพ์ (รองรับทั้งช่องเงินเดือนและเงินเพิ่มพิเศษ)
+                document.querySelectorAll('.avg60-salary-input').forEach(input => {
+                    input.addEventListener('input', function() {
+                        const index = this.dataset.index;
+                        const field = this.dataset.field;
+                        avg60Periods[index][field] = this.value;
+                        calculateAvg60Total();
+                    });
+                });
+            }
+
+            function calculateAvg60Total() {
+                let totalSum = 0;
+                
+                avg60Periods.forEach(p => {
+                    let sal = parseFloat(p.salary) || 0;
+                    let extra = parseFloat(p.extraSalary) || 0;
+                    
+                    // สูตร: (เงินเดือน + เงินเพิ่มพิเศษ) x จำนวนเดือนของห้วงนั้น
+                    totalSum += (sal + extra) * p.months;
+                });
+                
+                // นำผลรวมทั้งหมดหารด้วย 60
+                let average = totalSum / 60;
+                document.getElementById('avg60RunningTotal').innerText = `${average.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท`;
+                return average;
+            }
+
+            function saveAvg60Salary() {
+                // ตรวจสอบการกรอกข้อมูลเงินเดือนให้ครบทุกห้วง
+                let hasEmpty = false;
+                let hasFilled = false;
+                
+                avg60Periods.forEach(p => {
+                    if (p.salary !== '' && p.salary !== undefined && p.salary !== null) {
+                        hasFilled = true;
+                    } else {
+                        hasEmpty = true;
+                    }
+                });
+
+                // หากกรอกแล้วบางส่วนแต่ไม่ครบทุกช่อง ให้แจ้งเตือนและยกเลิกการบันทึก
+                if (hasFilled && hasEmpty) {
+                    swalApp.fire({
+                        icon: 'warning',
+                        title: 'กรอกข้อมูลไม่ครบทุกห้วง',
+                        text: 'ระบบพบว่าท่านกรอกเงินเดือนยังไม่ครบ กรุณาตรวจสอบและกรอกข้อมูลให้ครบทุกห้วงก่อนนำไปใช้',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    return;
+                }
+
+                let average = calculateAvg60Total();
+                document.getElementById('avg60Salary').value = average.toFixed(2);
+                closeAvg60Modal();
+                
+                // Effect แจ้งเตือนว่าดึงยอดมาใส่แล้ว
+                const avgInput = document.getElementById('avg60Salary');
+                avgInput.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+                setTimeout(() => {
+                    avgInput.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+                }, 1500);
+            }
+
+            // --- MAIN CALCULATION LOGIC ---
+            const form = document.getElementById('calcForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultCard = document.getElementById('resultCard');
+
+            resetBtn.addEventListener('click', () => {
+                form.reset();
+                mainDateInputIds.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        el.dataset.raw = "";
+                        el.classList.remove('border-red-500');
+                    }
+                });
+                
+                periods.norm = [{start: '', end: ''}];
+                periods.mult = [{start: '', end: ''}];
+                results.norm = {y:0, m:0, d:0};
+                results.mult = {y:0, m:0, d:0};
+                document.getElementById('normDisplay').innerText = '0 ปี 0 เดือน 0 วัน';
+                document.getElementById('multDisplay').innerText = '0 ปี 0 เดือน 0 วัน';
+                
+                // Clear money section inputs
+                document.getElementById('baseSalary').value = '';
+                document.getElementById('extraSalary').value = '';
+                document.getElementById('avg60Salary').value = '';
+                document.getElementById('moneyResultArea').classList.add('hidden');
+                document.getElementById('resPensionPeriodContainer').classList.add('hidden');
+                document.getElementById('resPensionPeriodContainer').innerHTML = '';
+                const chkbArea = document.getElementById('chkbResultArea');
+                if(chkbArea) chkbArea.classList.add('hidden');
+                const lgArea = document.getElementById('livingGratuityArea');
+                if(lgArea) lgArea.classList.add('hidden');
+                const catChangeArea = document.getElementById('categoryChangeResultArea');
+                if(catChangeArea) {
+                    catChangeArea.classList.add('hidden');
+                    catChangeArea.innerHTML = '';
+                }
+                
+                // Reset money radio to lumpsum
+                document.querySelector('input[name="pensionType"][value="lumpsum"]').checked = true;
+                
+                // เคลียร์ค่าช่องแสดงวันเกษียณ
+                const retireDisplay = document.getElementById('retirementDateDisplay');
+                if (retireDisplay) {
+                    retireDisplay.classList.add('hidden');
+                    retireDisplay.innerHTML = '';
+                }
+                
+                hideResult();
+            });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const bdRaw = document.getElementById('birthDate').dataset.raw;
+                const edRaw = document.getElementById('enlistmentDate').dataset.raw;
+                const ddRaw = document.getElementById('dischargeDate').dataset.raw;
+                
+                if (!bdRaw || !ddRaw || bdRaw.length !== 8 || ddRaw.length !== 8 || !edRaw || edRaw.length !== 8) {
+                    swalApp.fire({
+                        icon: 'error',
+                        title: 'ข้อมูลไม่ครบถ้วน',
+                        text: 'กรุณากรอก วันเกิด, วันบรรจุฯ และ วันที่ออกจากราชการ ให้ถูกต้อง (ตัวเลข 8 หลัก เช่น 01012537)',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    return;
+                }
+
+                if (!isValidThaiDate(bdRaw) || !isValidThaiDate(edRaw) || !isValidThaiDate(ddRaw)) {
+                    swalApp.fire({
+                        icon: 'error',
+                        title: 'วันที่ไม่ถูกต้อง',
+                        text: 'กรุณาตรวจสอบและแก้ไขวันที่ให้ถูกต้องตามปฏิทิน',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    return;
+                }
+
+                const retireRaw = getRetirementDateRaw(bdRaw);
+                if (retireRaw && parseRawToDate(ddRaw) > parseRawToDate(retireRaw)) {
+                    swalApp.fire({
+                        icon: 'error',
+                        title: 'วันที่ออกจากราชการเกินกำหนด',
+                        text: `วันที่ออกจากราชการต้องไม่เกินวันเกษียณอายุราชการ (${formatThaiDateDisplay(retireRaw)})`,
+                        confirmButtonText: 'ตกลง'
+                    });
+                    return;
+                }
+
+                let hasValidNormPeriod = false;
+                for (let i = 0; i < periods.norm.length; i++) {
+                    const p = periods.norm[i];
+                    if (p.start && p.end && p.start.length === 8 && p.end.length === 8) {
+                        hasValidNormPeriod = true;
+                        break;
+                    }
+                }
+
+                if (!hasValidNormPeriod) {
+                    swalApp.fire({
+                        icon: 'warning',
+                        title: 'ไม่พบห้วงเวลาราชการ',
+                        text: 'กรุณากรอกข้อมูลเวลาราชการปกติก่อนทำการคำนวณสิทธิ',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    
+                    const btnOpenNorm = document.getElementById('btnOpenNorm');
+                    btnOpenNorm.classList.replace('bg-ocean-100', 'bg-red-100');
+                    btnOpenNorm.classList.replace('text-ocean-700', 'text-red-600');
+                    btnOpenNorm.classList.add('ring-2', 'ring-red-500');
+                    
+                    setTimeout(() => {
+                        btnOpenNorm.classList.replace('bg-red-100', 'bg-ocean-100');
+                        btnOpenNorm.classList.replace('text-red-600', 'text-ocean-700');
+                        btnOpenNorm.classList.remove('ring-2', 'ring-red-500');
+                    }, 2500);
+                    
+                    return;
+                }
+
+                const dischargeDate = parseRawToDate(ddRaw);
+                let maxAllowedEndDateForNorm = new Date(dischargeDate);
+                maxAllowedEndDateForNorm.setDate(maxAllowedEndDateForNorm.getDate() - 1);
+                maxAllowedEndDateForNorm.setHours(0,0,0,0);
+
+                let isNormExceed = false;
+                let hasValidEnd = false;
+                periods.norm.forEach(p => {
+                    if (p.end && p.end.length === 8) {
+                        let ed = parseRawToDate(p.end);
+                        ed.setHours(0,0,0,0);
+                        if (ed.getTime() > maxAllowedEndDateForNorm.getTime()) {
+                            isNormExceed = true;
+                        }
+                        if (ed.getTime() === maxAllowedEndDateForNorm.getTime()) {
+                            hasValidEnd = true;
+                        }
+                    }
+                });
+                
+                if (isNormExceed || !hasValidEnd) {
+                    swalApp.fire({
+                        icon: 'error',
+                        title: 'ตรวจสอบห้วงเวลา',
+                        text: 'วันสิ้นสุดเวลาราชการปกติห้วงใดห้วงนึงต้องก่อนวันออกจากราชการ 1 วันเสมอ (เช่น ออกราชการ 1 ต.ค. ต้องสิ้นสุด 30 ก.ย.) กรุณาแก้ไขใหม่',
+                        confirmButtonText: 'ตกลง'
+                    });
+                    
+                    const btnOpenNorm = document.getElementById('btnOpenNorm');
+                    btnOpenNorm.classList.replace('bg-ocean-100', 'bg-red-100');
+                    btnOpenNorm.classList.replace('text-ocean-700', 'text-red-600');
+                    btnOpenNorm.classList.add('ring-2', 'ring-red-500');
+                    
+                    setTimeout(() => {
+                        btnOpenNorm.classList.replace('bg-red-100', 'bg-ocean-100');
+                        btnOpenNorm.classList.replace('text-red-600', 'text-ocean-700');
+                        btnOpenNorm.classList.remove('ring-2', 'ring-red-500');
+                    }, 3000);
+                    
+                    return;
+                }
+
+                const btnLoader = document.getElementById('btnLoader');
+                const btnText = document.getElementById('btnText');
+                btnLoader.style.display = 'inline-block';
+                btnText.innerHTML = 'กำลังคำนวณ...';
+                
+                setTimeout(() => {
+                    calculateRights();
+                    btnLoader.style.display = 'none';
+                    btnText.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณสิทธิ';
+                }, 600);
+            });
+
+            function calculateRights() {
+                const rank = document.getElementById('rank').value;
+                const gender = document.getElementById('gender').value;
+                const classLevel = ncoRanks.includes(rank) ? 'ชั้นประทวน' : 'ชั้นสัญญาบัตร';
+                
+                const birthDateRaw = document.getElementById('birthDate').dataset.raw;
+                const dischargeDateRaw = document.getElementById('dischargeDate').dataset.raw;
+                const reserveDateRaw = document.getElementById('reserveDate').dataset.raw;
+
+                const birthDate = parseRawToDate(birthDateRaw);
+                const dischargeDate = parseRawToDate(dischargeDateRaw);
+                const reserveDate = reserveDateRaw ? parseRawToDate(reserveDateRaw) : null;
+
+                const effectiveDate = new Date(dischargeDate);
+                effectiveDate.setDate(effectiveDate.getDate() - 1);
+                
+                let ageYears = effectiveDate.getFullYear() - birthDate.getFullYear();
+                let ageMonths = effectiveDate.getMonth() - birthDate.getMonth();
+                let ageDays = effectiveDate.getDate() - birthDate.getDate();
+
+                if (ageDays < 0) {
+                    ageMonths--;
+                    let prevMonth = effectiveDate.getMonth() - 1;
+                    let prevYear = effectiveDate.getFullYear();
+                    if (prevMonth < 0) {
+                        prevMonth = 11;
+                        prevYear--;
+                    }
+                    ageDays += getDaysInMonth(prevYear, prevMonth);
+                }
+
+                if (ageMonths < 0) {
+                    ageYears--;
+                    ageMonths += 12;
+                }
+
+                if (ageDays >= 30) {
+                     ageMonths += Math.floor(ageDays / 30);
+                     ageDays = ageDays % 30;
+                }
+                if (ageMonths >= 12) {
+                     ageYears += Math.floor(ageMonths / 12);
+                     ageMonths = ageMonths % 12;
+                }
+
+                const ny = results.norm.y; const nm = results.norm.m; const nd = results.norm.d;
+                const my = results.mult.y; const mm = results.mult.m; const md = results.mult.d;
+
+                const normalTotalDaysForCheck = (ny * 360) + (nm * 30) + nd;
+                const isNormalOver1Year = normalTotalDaysForCheck >= 360; 
+
+                let finalDays = nd + md;
+                let addMonths = Math.floor(finalDays / 30);
+                finalDays = finalDays % 30;
+
+                let finalMonths = nm + mm + addMonths;
+                let addYears = Math.floor(finalMonths / 12);
+                finalMonths = finalMonths % 12;
+
+                let finalYears = ny + my + addYears;
+                
+                // บันทึกตัวแปรเก็บไว้ใช้กับการคำนวณเงินด้านล่าง
+                globalFinalYears = finalYears;
+                globalFinalMonths = finalMonths;
+                globalFinalDays = finalDays;
+                
+                const finalTotalDaysForCheck = (finalYears * 360) + (finalMonths * 30) + finalDays;
+                const isTotalOver1Year = finalTotalDaysForCheck >= 360; 
+
+                const totalMonthsAbsolute = (finalYears * 12) + finalMonths;
+                const isOver24y6m = totalMonthsAbsolute >= 294; 
+                const isOver9y6m = totalMonthsAbsolute >= 114;
+
+                let rightResult = "";
+                let reason = "";
+                let catChangeHtml = "";
+
+                // Reset pension period container
+                document.getElementById('resPensionPeriodContainer').classList.add('hidden');
+                document.getElementById('resPensionPeriodContainer').innerHTML = '';
+
+                if (ncoRanks.includes(rank)) {
+                    if (gender === 'หญิง') {
+                        if (isOver24y6m) {
+                            rightResult = "บำเหน็จหรือบำนาญ";
+                            reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีเวลาราชการ 24 ปี 6 เดือน ขึ้นไป (เหตุรับราชการนาน) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                        } else if (ageYears >= 50) {
+                            if (isOver9y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีอายุ 50 ปีบริบูรณ์ขึ้นไป พร้อมเวลาราชการ 9 ปี 6 เดือนขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else if (isTotalOver1Year) {
+                                rightResult = "บำเหน็จ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีอายุ 50 ปีบริบูรณ์ขึ้นไป พร้อมเวลาราชการ 1 ถึง 9 ปี (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else {
+                                rightResult = "ไม่มีสิทธิรับเบี้ยหวัด บำเหน็จ บำนาญ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด และเวลาราชการไม่ถึง 1 ปี จึงไม่เข้าเกณฑ์การรับเงินใดๆ`;
+                            }
+                        } else {
+                            rightResult = "ไม่มีสิทธิรับเบี้ยหวัด บำเหน็จ บำนาญ";
+                            reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด และไม่เข้าเกณฑ์เหตุรับราชการนาน (24 ปี 6 เดือน) หรือเหตุสูงอายุ (อายุ 50 ปีขึ้นไป) จึงไม่มีสิทธิรับเงินใดๆ`;
+                        }
+                    } else {
+                        // ทหารชาย (ประทวน)
+                        if (!reserveDate) {
+                            rightResult = "ข้อมูลไม่ครบถ้วน";
+                            reason = "กรุณาระบุวันที่ปลดกองหนุนชั้นที่ 3 ประเภทที่ 1 (เฉพาะชั้นประทวนชาย)";
+                        } else if (dischargeDate < reserveDate) {
+                            if (isNormalOver1Year) {
+                                rightResult = "เบี้ยหวัด";
+                                reason = "เนื่องจากมีเวลาราชการปกติ 1 ปีขึ้นไป และออกจากราชการก่อนวันที่ปลดเป็นกองหนุนชั้นที่ 3 ประเภทที่ 1";
+                                
+                                let startPensionDate = new Date(effectiveDate);
+                                startPensionDate.setDate(startPensionDate.getDate() + 1);
+                                let endPensionDate = new Date(reserveDate);
+                                endPensionDate.setDate(endPensionDate.getDate() - 1);
+                                
+                                let startStr = `${startPensionDate.getDate()} ${thaiMonths[startPensionDate.getMonth()]} ${startPensionDate.getFullYear() + 543}`;
+                                let endStr = `${endPensionDate.getDate()} ${thaiMonths[endPensionDate.getMonth()]} ${endPensionDate.getFullYear() + 543}`;
+                                
+                                let pYears = endPensionDate.getFullYear() - startPensionDate.getFullYear();
+                                let pMonths = endPensionDate.getMonth() - startPensionDate.getMonth();
+                                let pDays = endPensionDate.getDate() - startPensionDate.getDate() + 1; 
+
+                                if (pDays < 0) {
+                                    pMonths--;
+                                    let prevMonth = endPensionDate.getMonth() - 1;
+                                    let prevYear = endPensionDate.getFullYear();
+                                    if (prevMonth < 0) {
+                                        prevMonth = 11;
+                                        prevYear--;
+                                    }
+                                    pDays += getDaysInMonth(prevYear, prevMonth);
+                                }
+
+                                if (pMonths < 0) {
+                                    pYears--;
+                                    pMonths += 12;
+                                }
+
+                                const pensionPeriodHtml = `
+                                <div class="p-4 bg-sky-50 border-2 border-sky-200 rounded-xl text-left shadow-sm w-full mt-3">
+                                    <div class="text-sky-800 font-bold text-sm mb-1"><i class="fa-regular fa-calendar-check mr-2"></i>ห้วงเวลาที่ได้รับเบี้ยหวัด</div>
+                                    <div class="text-sky-900 font-bold text-base">ตั้งแต่ ${startStr} ถึง ${endStr}</div>
+                                    <div class="text-sky-700 font-medium text-xs mt-1">(รวมเป็นเวลา ${pYears} ปี ${pMonths} เดือน ${pDays} วัน)</div>
+                                </div>`;
+                                
+                                const pensionContainer = document.getElementById('resPensionPeriodContainer');
+                                pensionContainer.innerHTML = pensionPeriodHtml;
+                                pensionContainer.classList.remove('hidden');
+
+                                // ==========================================
+                                // คำนวณสิทธิเมื่อครบกำหนดย้ายประเภท
+                                // ==========================================
+                                let pensionTotalDays = (pYears * 360) + (pMonths * 30) + pDays;
+                                let qDaysTotal = Math.floor(pensionTotalDays / 4);
+                                let qYears = Math.floor(qDaysTotal / 360);
+                                let qMonths = Math.floor((qDaysTotal % 360) / 30);
+                                let qDays = qDaysTotal % 30;
+
+                                let totalBaseDays = (finalYears * 360) + (finalMonths * 30) + finalDays;
+                                let grandTotalDays = totalBaseDays + qDaysTotal;
+                                let gYears = Math.floor(grandTotalDays / 360);
+                                let gMonths = Math.floor((grandTotalDays % 360) / 30);
+                                let gDays = grandTotalDays % 30;
+
+                                let catChangeRight = (grandTotalDays >= 3420) ? "บำเหน็จหรือบำนาญ" : "บำเหน็จ";
+                                let catColor = (grandTotalDays >= 3420) ? "text-emerald-600" : "text-amber-600";
+                                let reserveDateStr = `${reserveDate.getDate()} ${thaiMonths[reserveDate.getMonth()]} ${reserveDate.getFullYear() + 543}`;
+
+                                catChangeHtml = `
+                                    <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center">
+                                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                                        สิทธิเมื่อครบกำหนดย้ายประเภท
+                                    </h3>
+                                    <div class="p-6 bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl shadow-sm">
+                                        <div class="mb-4 text-center">
+                                            <span class="text-indigo-800 font-medium text-sm"><i class="fa-regular fa-calendar mr-1"></i> เมื่อถึงวันที่ปลดเป็นกองหนุนชั้นที่ 3 ประเภทที่ 1</span>
+                                            <div class="text-xl font-bold text-indigo-900 mt-1">${reserveDateStr}</div>
+                                        </div>
+                                        <div class="flex flex-col items-center text-center bg-white p-5 rounded-xl border border-indigo-100 mb-5 shadow-sm">
+                                            <span class="text-slate-500 text-sm mb-1">สิทธิที่ได้รับจะเปลี่ยนเป็น</span>
+                                            <span class="text-3xl font-extrabold ${catColor} drop-shadow-sm">${catChangeRight}</span>
+                                        </div>
+                                        <div class="text-sm text-slate-600 space-y-3 leading-relaxed bg-white/60 p-4 rounded-xl border border-indigo-50">
+                                            <div class="flex justify-between border-b border-indigo-100 pb-2">
+                                                <span class="font-medium text-slate-600">เวลาราชการ (ปกติ+ทวีคูณ):</span>
+                                                <span class="font-bold text-slate-800">${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน</span>
+                                            </div>
+                                            <div class="flex justify-between border-b border-indigo-100 pb-2">
+                                                <span class="font-medium text-slate-600">1 ใน 4 ของเวลาที่ได้รับเบี้ยหวัด:</span>
+                                                <span class="font-bold text-slate-800">${qYears} ปี ${qMonths} เดือน ${qDays} วัน</span>
+                                            </div>
+                                            <div class="flex justify-between text-indigo-900 font-bold pt-1 text-base">
+                                                <span>เวลาราชการรวมคำนวณสิทธิ:</span>
+                                                <span>${gYears} ปี ${gMonths} เดือน ${gDays} วัน</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-indigo-600 mt-4 text-center bg-indigo-100/50 p-2 rounded-lg">
+                                            * เงื่อนไข: หากเวลาราชการรวมกับ 1 ใน 4 ของเวลารับเบี้ยหวัด ได้ตั้งแต่ 9 ปี 6 เดือนขึ้นไป จะได้รับบำเหน็จหรือบำนาญ หากไม่ถึงจะได้รับบำเหน็จ
+                                        </p>
+                                    </div>
+                                `;
+                            } else {
+                                rightResult = "ไม่มีสิทธิรับเบี้ยหวัด";
+                                reason = `เนื่องจากมีเวลาราชการปกติไม่ถึง 1 ปี (เกณฑ์ชั้นประทวนต้องมีเวลาราชการปกติไม่น้อยกว่า 1 ปี จึงจะมีสิทธิรับเบี้ยหวัด)`;
+                            }
+                        } else {
+                            // กรณีออกหลังวันปลดกองหนุน (ทหารชาย ประทวน)
+                            if (ageYears >= 50 && isOver9y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากออกจากราชการตั้งแต่วันที่ปลดกองหนุนฯ เป็นต้นไป มีอายุ 50 ปีบริบูรณ์ขึ้นไป และมีเวลาราชการ 9 ปี 6 เดือนขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else if (isOver24y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากวันที่ออกจากราชการ วันเดียวกันหรือหลัง วันที่ปลดกองหนุนฯ จะไม่มีสิทธิรับเบี้ยหวัด แต่มีเวลาราชการ 24 ปี 6 เดือน ขึ้นไป จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" แทน (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else {
+                                rightResult = "บำเหน็จ";
+                                reason = `เนื่องจากวันที่ออกจากราชการ วันเดียวกันหรือหลัง วันที่ปลดกองหนุนฯ จะไม่มีสิทธิรับเบี้ยหวัด จึงได้รับสิทธิเพียง "บำเหน็จ" (รวมเวลาราชการต่ำกว่า 24 ปี 6 เดือน: ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            }
+                        }
+                    }
+                } 
+                else {
+                    // ชั้นสัญญาบัตร
+                    let ageThreshold = 0;
+                    if (['ร.ต.', 'ร.ท.', 'ร.อ.'].includes(rank)) ageThreshold = 45;
+                    else if (['พ.ต.', 'พ.ท.'].includes(rank)) ageThreshold = 50;
+                    else if (['พ.อ.', 'พล.ต.', 'พล.ท.', 'พล.อ.'].includes(rank)) ageThreshold = 55;
+
+                    if (gender === 'หญิง') {
+                        if (isOver24y6m) {
+                            rightResult = "บำเหน็จหรือบำนาญ";
+                            reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีเวลาราชการ 24 ปี 6 เดือน ขึ้นไป (เหตุรับราชการนาน) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                        } else if (ageYears >= 50) {
+                            if (isOver9y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีอายุ 50 ปีบริบูรณ์ขึ้นไป พร้อมเวลาราชการ 9 ปี 6 เดือนขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else if (isTotalOver1Year) {
+                                rightResult = "บำเหน็จ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด แต่มีอายุ 50 ปีบริบูรณ์ขึ้นไป พร้อมเวลาราชการ 1 ปีขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จ" (รวม ${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน)`;
+                            } else {
+                                rightResult = "ไม่มีสิทธิรับเบี้ยหวัด บำเหน็จ บำนาญ";
+                                reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด และเวลาราชการไม่ถึง 1 ปี จึงไม่เข้าเกณฑ์การรับเงินใดๆ`;
+                            }
+                        } else {
+                            rightResult = "ไม่มีสิทธิรับเบี้ยหวัด บำเหน็จ บำนาญ";
+                            reason = `เนื่องจากทหารหญิงไม่มีสิทธิรับเบี้ยหวัด และไม่เข้าเกณฑ์เหตุรับราชการนาน (24 ปี 6 เดือน) หรือเหตุสูงอายุ (อายุ 50 ปีขึ้นไป) จึงไม่มีสิทธิรับเงินใดๆ`;
+                        }
+                    } else {
+                        // ทหารชาย (สัญญาบัตร)
+                        if (ageYears <= ageThreshold) {
+                            if (isTotalOver1Year) {
+                                rightResult = "เบี้ยหวัด";
+                                reason = `เนื่องจากมีเวลาราชการ 1 ปีขึ้นไป และอายุยังไม่เกินเกณฑ์ของชั้นยศ (อายุไม่เกิน ${ageThreshold} ปี)`;
+                                
+                                let startPensionDate = new Date(effectiveDate);
+                                startPensionDate.setDate(startPensionDate.getDate() + 1);
+                                
+                                let endPensionYear = birthDate.getFullYear() + ageThreshold;
+                                let endPensionDate = new Date(endPensionYear, 11, 31); // 31 ธ.ค.
+                                
+                                let startStr = `${startPensionDate.getDate()} ${thaiMonths[startPensionDate.getMonth()]} ${startPensionDate.getFullYear() + 543}`;
+                                let endStr = `${endPensionDate.getDate()} ${thaiMonths[endPensionDate.getMonth()]} ${endPensionDate.getFullYear() + 543}`;
+                                
+                                let pYears = endPensionDate.getFullYear() - startPensionDate.getFullYear();
+                                let pMonths = endPensionDate.getMonth() - startPensionDate.getMonth();
+                                let pDays = endPensionDate.getDate() - startPensionDate.getDate() + 1;
+
+                                if (pDays < 0) {
+                                    pMonths--;
+                                    let prevMonth = endPensionDate.getMonth() - 1;
+                                    let prevYear = endPensionDate.getFullYear();
+                                    if (prevMonth < 0) {
+                                        prevMonth = 11;
+                                        prevYear--;
+                                    }
+                                    pDays += getDaysInMonth(prevYear, prevMonth);
+                                }
+
+                                if (pMonths < 0) {
+                                    pYears--;
+                                    pMonths += 12;
+                                }
+
+                                const pensionPeriodHtml = `
+                                <div class="p-4 bg-sky-50 border-2 border-sky-200 rounded-xl text-left shadow-sm w-full mt-3">
+                                    <div class="text-sky-800 font-bold text-sm mb-1"><i class="fa-regular fa-calendar-check mr-2"></i>ห้วงเวลาที่ได้รับเบี้ยหวัด</div>
+                                    <div class="text-sky-900 font-bold text-base">ตั้งแต่ ${startStr} ถึง ${endStr}</div>
+                                    <div class="text-sky-700 font-medium text-xs mt-1">(รวมเป็นเวลา ${pYears} ปี ${pMonths} เดือน ${pDays} วัน)</div>
+                                </div>`;
+                                
+                                const pensionContainer = document.getElementById('resPensionPeriodContainer');
+                                pensionContainer.innerHTML = pensionPeriodHtml;
+                                pensionContainer.classList.remove('hidden');
+
+                                // ==========================================
+                                // คำนวณสิทธิเมื่อครบกำหนดย้ายประเภท (ชั้นสัญญาบัตร)
+                                // ==========================================
+                                let reserveDateCO = new Date(endPensionYear + 1, 0, 1); // 1 ม.ค. ของปีถัดไป
+                                let reserveDateStr = `${reserveDateCO.getDate()} ${thaiMonths[reserveDateCO.getMonth()]} ${reserveDateCO.getFullYear() + 543}`;
+
+                                let pensionTotalDays = (pYears * 360) + (pMonths * 30) + pDays;
+                                let qDaysTotal = Math.floor(pensionTotalDays / 4);
+                                let qYears = Math.floor(qDaysTotal / 360);
+                                let qMonths = Math.floor((qDaysTotal % 360) / 30);
+                                let qDays = qDaysTotal % 30;
+
+                                let totalBaseDays = (finalYears * 360) + (finalMonths * 30) + finalDays;
+                                let grandTotalDays = totalBaseDays + qDaysTotal;
+                                let gYears = Math.floor(grandTotalDays / 360);
+                                let gMonths = Math.floor((grandTotalDays % 360) / 30);
+                                let gDays = grandTotalDays % 30;
+
+                                let catChangeRight = (grandTotalDays >= 3420) ? "บำเหน็จหรือบำนาญ" : "บำเหน็จ";
+                                let catColor = (grandTotalDays >= 3420) ? "text-emerald-600" : "text-amber-600";
+
+                                catChangeHtml = `
+                                    <h3 class="text-xl font-bold text-slate-800 mb-5 flex items-center">
+                                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-arrow-right-arrow-left"></i></span>
+                                        สิทธิเมื่อครบกำหนดย้ายประเภท
+                                    </h3>
+                                    <div class="p-6 bg-gradient-to-br from-indigo-50 to-blue-50 border border-indigo-200 rounded-2xl shadow-sm">
+                                        <div class="mb-4 text-center">
+                                            <span class="text-indigo-800 font-medium text-sm"><i class="fa-regular fa-calendar mr-1"></i> เมื่อถึงวันครบกำหนดย้ายประเภท (อายุครบ ${ageThreshold + 1} ปี)</span>
+                                            <div class="text-xl font-bold text-indigo-900 mt-1">${reserveDateStr}</div>
+                                        </div>
+                                        <div class="flex flex-col items-center text-center bg-white p-5 rounded-xl border border-indigo-100 mb-5 shadow-sm">
+                                            <span class="text-slate-500 text-sm mb-1">สิทธิที่จะได้รับเปลี่ยนเป็น</span>
+                                            <span class="text-3xl font-extrabold ${catColor} drop-shadow-sm">${catChangeRight}</span>
+                                        </div>
+                                        <div class="text-sm text-slate-600 space-y-3 leading-relaxed bg-white/60 p-4 rounded-xl border border-indigo-50">
+                                            <div class="flex justify-between border-b border-indigo-100 pb-2">
+                                                <span class="font-medium text-slate-600">เวลาราชการ (ปกติ+ทวีคูณ):</span>
+                                                <span class="font-bold text-slate-800">${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน</span>
+                                            </div>
+                                            <div class="flex justify-between border-b border-indigo-100 pb-2">
+                                                <span class="font-medium text-slate-600">1 ใน 4 ของเวลาที่ได้รับเบี้ยหวัด:</span>
+                                                <span class="font-bold text-slate-800">${qYears} ปี ${qMonths} เดือน ${qDays} วัน</span>
+                                            </div>
+                                            <div class="flex justify-between text-indigo-900 font-bold pt-1 text-base">
+                                                <span>เวลาราชการรวมคำนวณสิทธิ:</span>
+                                                <span>${gYears} ปี ${gMonths} เดือน ${gDays} วัน</span>
+                                            </div>
+                                        </div>
+                                        <p class="text-xs text-indigo-600 mt-4 text-center bg-indigo-100/50 p-2 rounded-lg">
+                                            * เงื่อนไข: หากเวลาราชการรวม 1 ใน 4 ได้ตั้งแต่ 9 ปี 6 เดือน (114 เดือน) ขึ้นไป จะได้รับบำเหน็จหรือบำนาญ หากไม่ถึง จะได้รับบำเหน็จ
+                                        </p>
+                                    </div>
+                                `;
+                            } else {
+                                rightResult = "ไม่มีสิทธิรับเบี้ยหวัด";
+                                reason = `เนื่องจากมีเวลาราชการรวมไม่ถึง 1 ปี (เกณฑ์ชั้นสัญญาบัตรต้องมีเวลาราชการรวมไม่น้อยกว่า 1 ปี จึงจะมีสิทธิรับเบี้ยหวัด)`;
+                            }
+                        } else {
+                            // กรณีอายุเกินเกณฑ์ 
+                            if (isOver24y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากอายุเกิน ${ageThreshold} ปี (${ageYears} ปี ${ageMonths} เดือน) และเวลาราชการ 24 ปี 6 เดือน ขึ้นไป`;
+                            } else if (['ร.ต.', 'ร.ท.', 'ร.อ.'].includes(rank) && ageYears >= 50 && isOver9y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากมีอายุ 50 ปีบริบูรณ์ขึ้นไป (${ageYears} ปี ${ageMonths} เดือน) และมีเวลาราชการ 9 ปี 6 เดือนขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ"`;
+                            } else if (['พ.ต.', 'พ.ท.', 'พ.อ.', 'พล.ต.', 'พล.ท.', 'พล.อ.'].includes(rank) && ageYears >= 51 && isOver9y6m) {
+                                rightResult = "บำเหน็จหรือบำนาญ";
+                                reason = `เนื่องจากมีอายุ 51 ปีบริบูรณ์ขึ้นไป (${ageYears} ปี ${ageMonths} เดือน) และมีเวลาราชการ 9 ปี 6 เดือนขึ้นไป (เหตุสูงอายุ) จึงได้รับสิทธิ "บำเหน็จหรือบำนาญ"`;
+                            } else {
+                                rightResult = "บำเหน็จ";
+                                reason = `เนื่องจากอายุเกิน ${ageThreshold} ปี (${ageYears} ปี ${ageMonths} เดือน) และเวลาราชการต่ำกว่า 24 ปี 6 เดือน`;
+                            }
+                        }
+                    }
+                }
+
+                // เซตค่าให้ตัวแปร global
+                globalRightResult = rightResult;
+
+                document.getElementById('resRank').innerText = `${rank} (${classLevel} - ทหาร${gender})`;
+                document.getElementById('resAge').innerText = `${ageYears} ปี ${ageMonths} เดือน ${ageDays} วัน`;
+                document.getElementById('resServiceTime').innerText = `${finalYears} ปี ${finalMonths} เดือน ${finalDays} วัน`;
+                
+                const resRightEl = document.getElementById('resRight');
+                resRightEl.innerText = rightResult;
+                document.getElementById('resReason').innerText = reason;
+
+                resRightEl.className = "text-3xl font-bold drop-shadow-sm mt-2 ";
+                if (rightResult === "เบี้ยหวัด") resRightEl.classList.add("text-sky-600");
+                else if (rightResult === "บำเหน็จหรือบำนาญ") resRightEl.classList.add("text-emerald-600");
+                else if (rightResult === "บำเหน็จ") resRightEl.classList.add("text-amber-600");
+                else resRightEl.classList.add("text-red-500");
+
+                // --- การแสดงผลสิทธิเมื่อครบกำหนดย้ายประเภท ---
+                const catChangeArea = document.getElementById('categoryChangeResultArea');
+                if (catChangeHtml !== "") {
+                    catChangeArea.innerHTML = catChangeHtml;
+                    catChangeArea.classList.remove('hidden');
+                } else {
+                    catChangeArea.classList.add('hidden');
+                    catChangeArea.innerHTML = "";
+                }
+
+                // --- UI Setup เรียกใช้งานอัปเดตฟอร์มการเงิน ---
+                if (rightResult === "เบี้ยหวัด" || rightResult === "บำเหน็จ" || rightResult === "บำเหน็จหรือบำนาญ") {
+                    document.getElementById('moneyCalcSection').classList.remove('hidden');
+                    document.getElementById('baseSalary').value = '';
+                    document.getElementById('extraSalary').value = '';
+                    document.getElementById('avg60Salary').value = '';
+                    document.getElementById('moneyResultArea').classList.add('hidden');
+                    const chkbArea = document.getElementById('chkbResultArea');
+                    if(chkbArea) chkbArea.classList.add('hidden');
+                    const lgArea = document.getElementById('livingGratuityArea');
+                    if(lgArea) lgArea.classList.add('hidden');
+
+                    updateMoneyCalcUI();
+                } else {
+                    document.getElementById('moneyCalcSection').classList.add('hidden');
+                }
+
+                showResult();
+            }
+
+            // ฟังก์ชันคุมการสลับหน้าจอของการคำนวณเงิน
+            function updateMoneyCalcUI() {
+                const moneyTitle = document.getElementById('moneyTitle');
+                const pensionChoiceContainer = document.getElementById('pensionChoiceContainer');
+                const gpfContainer = document.getElementById('gpfContainer');
+                const salaryInputGroup = document.getElementById('salaryInputGroup');
+                const avg60InputGroup = document.getElementById('avg60InputGroup');
+                const btnCalcMoney = document.getElementById('btnCalcMoney');
+                const isGpf = document.getElementById('gpfStatus').value === 'yes';
+                const isPensionChoice = document.querySelector('input[name="pensionType"]:checked').value === 'pension';
+
+                // ซ่อนทั้งหมดเป็นค่าเริ่มต้น
+                pensionChoiceContainer.classList.add('hidden');
+                gpfContainer.classList.add('hidden');
+                salaryInputGroup.classList.remove('hidden');
+                avg60InputGroup.classList.add('hidden');
+                document.getElementById('moneyResultArea').classList.add('hidden');
+                const chkbArea = document.getElementById('chkbResultArea');
+                if(chkbArea) chkbArea.classList.add('hidden');
+                const lgArea = document.getElementById('livingGratuityArea');
+                if(lgArea) lgArea.classList.add('hidden');
+
+                if (globalRightResult === "เบี้ยหวัด") {
+                    moneyTitle.innerHTML = '<span class="bg-ocean-100 text-ocean-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-hand-holding-dollar"></i></span> คำนวณเงินเบี้ยหวัด';
+                    btnCalcMoney.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณเงินเบี้ยหวัด';
+                } 
+                else if (globalRightResult === "บำเหน็จ") {
+                    moneyTitle.innerHTML = '<span class="bg-amber-100 text-amber-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-sack-dollar"></i></span> คำนวณเงินบำเหน็จ';
+                    gpfContainer.classList.remove('hidden');
+                    btnCalcMoney.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณเงินบำเหน็จ';
+                } 
+                else if (globalRightResult === "บำเหน็จหรือบำนาญ") {
+                    pensionChoiceContainer.classList.remove('hidden');
+                    gpfContainer.classList.remove('hidden');
+                    
+                    if (isPensionChoice) { // เลือกรับ บำนาญ
+                        moneyTitle.innerHTML = '<span class="bg-emerald-100 text-emerald-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-money-bill-wave"></i></span> คำนวณเงินบำนาญ';
+                        if (isGpf) {
+                            salaryInputGroup.classList.add('hidden');
+                            avg60InputGroup.classList.remove('hidden');
+                            btnCalcMoney.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณเงินบำนาญสมาชิก กบข.';
+                        } else {
+                            btnCalcMoney.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณเงินบำนาญ';
+                        }
+                    } else { // เลือกรับ บำเหน็จ
+                        moneyTitle.innerHTML = '<span class="bg-amber-100 text-amber-600 p-2 rounded-lg mr-3"><i class="fa-solid fa-sack-dollar"></i></span> คำนวณเงินบำเหน็จ';
+                        btnCalcMoney.innerHTML = '<i class="fa-solid fa-calculator mr-2"></i> คำนวณเงินบำเหน็จ';
+                    }
+                }
+            }
+
+            // เพิ่ม Event Listeners ให้ฟอร์มคำนวณเงินอัปเดตแบบ Real-time
+            document.querySelectorAll('input[name="pensionType"]').forEach(radio => {
+                radio.addEventListener('change', updateMoneyCalcUI);
+            });
+            document.getElementById('gpfStatus').addEventListener('change', updateMoneyCalcUI);
+
+            // --- STREAMING_CHUNK:Finalizing financial calculation and gratuity... ---
+            // --- Money Calculation Logic ---
+            document.getElementById('btnCalcMoney').addEventListener('click', function() {
+                const baseSalary = parseFloat(document.getElementById('baseSalary').value) || 0;
+                const extraSalary = parseFloat(document.getElementById('extraSalary').value) || 0;
+                const totalSalary = baseSalary + extraSalary;
+
+                let finalMoney = 0;
+                let formulaStr = "";
+                let capNote = "";
+                let chkbMoney = 0; // เพิ่มตัวแปรเก็บ ช.ค.บ.
+                
+                const moneyResultArea = document.getElementById('moneyResultArea');
+                const moneyResultDisplay = document.getElementById('moneyResultDisplay');
+                const moneyFormulaDisplay = document.getElementById('moneyFormulaDisplay');
+                const moneyResultLabel = document.getElementById('moneyResultLabel');
+                const chkbResultArea = document.getElementById('chkbResultArea');
+                const livingGratuityArea = document.getElementById('livingGratuityArea');
+                
+                const isGpf = document.getElementById('gpfStatus').value === 'yes';
+                const isPensionChoice = document.querySelector('input[name="pensionType"]:checked').value === 'pension';
+
+                // ซ่อนกรอบผลลัพธ์ย่อยไว้ก่อน
+                if (chkbResultArea) chkbResultArea.classList.add('hidden');
+                if (livingGratuityArea) livingGratuityArea.classList.add('hidden');
+
+                // ------------------------------------
+                // กรณี 1: คำนวณ เงินเบี้ยหวัด
+                // ------------------------------------
+                if (globalRightResult === 'เบี้ยหวัด') {
+                    moneyResultLabel.innerText = 'จำนวนเงินเบี้ยหวัดที่จะได้รับประมาณ';
+                    
+                    let ratio = 0;
+                    if (globalFinalYears >= 1 && globalFinalYears < 15) {
+                        ratio = 15;
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × อัตราส่วน 15 ÷ 50`;
+                    } else if (globalFinalYears >= 15 && globalFinalYears < 25) {
+                        ratio = 25;
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × อัตราส่วน 25 ÷ 50`;
+                    } else if (globalFinalYears >= 25 && globalFinalYears < 30) {
+                        ratio = 30;
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × อัตราส่วน 30 ÷ 50`;
+                    } else if (globalFinalYears >= 30 && globalFinalYears < 35) {
+                        ratio = 35;
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × อัตราส่วน 35 ÷ 50`;
+                    } else if (globalFinalYears >= 35 && globalFinalYears < 40) {
+                        ratio = 40;
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × อัตราส่วน 40 ÷ 50`;
+                    } else if (globalFinalYears >= 40) {
+                        ratio = globalFinalYears; 
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × เวลาราชการ ${globalFinalYears} ปี ÷ 50`;
+                    }
+
+                    if (globalFinalYears < 1) {
+                        swalApp.fire({
+                            icon: 'error',
+                            title: 'ไม่สามารถคำนวณเงินได้',
+                            text: 'เวลาราชการไม่ถึง 1 ปี ไม่สามารถคำนวณเงินเบี้ยหวัดได้',
+                            confirmButtonText: 'ตกลง'
+                        });
+                        return;
+                    }
+
+                    finalMoney = (totalSalary * ratio) / 50;
+
+                    if (finalMoney > totalSalary) {
+                        finalMoney = totalSalary;
+                        capNote = `<br><span class="text-amber-600 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> จำกัดจำนวนสูงสุดไม่เกินเงินเดือนรวมเงินเพิ่มพิเศษ (${totalSalary.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท)</span>`;
+                    }
+
+                    moneyResultDisplay.innerHTML = `${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-xl">บาท/เดือน</span>`;
+                    moneyFormulaDisplay.innerHTML = `<span class="font-semibold">สูตรที่ใช้:</span> ${formulaStr} ${capNote}`;
+                    
+                    // เช็ค ช.ค.บ.
+                    if (finalMoney > 0 && finalMoney < 11000) {
+                        chkbMoney = 11000 - finalMoney;
+                        chkbResultArea.innerHTML = `
+                            <div class="flex flex-col items-center text-center">
+                                <span class="text-sky-800 font-medium mb-1"><i class="fa-solid fa-circle-check mr-1"></i> มีสิทธิได้รับเงิน ช.ค.บ. เพิ่มอีก</span>
+                                <div class="text-3xl font-extrabold text-sky-600 drop-shadow-sm my-2">
+                                    ${chkbMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-lg">บาท/เดือน</span>
+                                </div>
+                                <div class="bg-white/60 px-4 py-2 rounded-xl border border-sky-100 text-sm text-slate-600 max-w-xl w-full">
+                                    <span class="font-semibold">เงื่อนไขที่ใช้:</span> 11,000 - ${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (เงินเบี้ยหวัด)
+                                </div>
+                            </div>`;
+                        chkbResultArea.classList.remove('hidden');
+                    }
+                } 
+                // ------------------------------------
+                // กรณี 2: คำนวณ เงินบำเหน็จ (บำเหน็จ หรือ เลือกรับบำเหน็จ)
+                // ------------------------------------
+                else if (globalRightResult === 'บำเหน็จ' || (globalRightResult === 'บำเหน็จหรือบำนาญ' && !isPensionChoice)) {
+                    moneyResultLabel.innerText = 'จำนวนเงินบำเหน็จที่จะได้รับประมาณ';
+                    let calcYears = 0;
+
+                    if (!isGpf) { 
+                        let extraYear = globalFinalMonths >= 6 ? 1 : 0;
+                        calcYears = globalFinalYears + extraYear;
+                        
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × เวลาราชการ ${calcYears} ปี`;
+                        capNote = globalFinalMonths >= 6 
+                            ? `<br><span class="text-amber-600 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> มีเศษเวลา ${globalFinalMonths} เดือน (ตั้งแต่ 6 เดือนขึ้นไป) จึงปัดเศษขึ้นเป็น 1 ปีเต็ม</span>` 
+                            : `<br><span class="text-slate-500 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> มีเศษเวลา ${globalFinalMonths} เดือน (ไม่ถึง 6 เดือน) จึงปัดทิ้งตามระเบียบ</span>`;
+                    } else { 
+                        let rawYears = globalFinalYears + (globalFinalMonths / 12) + (globalFinalDays / 360);
+                        calcYears = parseFloat(rawYears.toFixed(2));
+                        
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × เวลาราชการ (${globalFinalYears} ปี + ${globalFinalMonths}/12 เดือน + ${globalFinalDays}/360 วัน)`;
+                        capNote = `<br><span class="text-slate-500 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> เวลาราชการสุทธิที่ใช้คำนวณคือ ${calcYears.toFixed(2)} ปี</span>`;
+                    }
+
+                    finalMoney = totalSalary * calcYears;
+
+                    moneyResultDisplay.innerHTML = `${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-xl">บาท (จ่ายครั้งเดียว)</span>`;
+                    moneyFormulaDisplay.innerHTML = `<span class="font-semibold">สูตรที่ใช้:</span> ${formulaStr} ${capNote}`;
+                }
+                // ------------------------------------
+                // กรณี 3: คำนวณ เงินบำนาญ (บำเหน็จหรือบำนาญ และเลือกรับบำนาญ)
+                // ------------------------------------
+                else if (globalRightResult === 'บำเหน็จหรือบำนาญ' && isPensionChoice) {
+                    moneyResultLabel.innerText = 'จำนวนเงินบำนาญที่จะได้รับประมาณ';
+                    
+                    if (isGpf) { 
+                        // บำนาญ + เป็น กบข.
+                        const avg60 = parseFloat(document.getElementById('avg60Salary').value) || 0;
+                        if(avg60 === 0) {
+                            swalApp.fire({
+                                icon: 'warning',
+                                title: 'ข้อมูลไม่ครบถ้วน',
+                                text: 'กรุณากรอกเงินเดือนเฉลี่ย 60 เดือนสุดท้าย',
+                                confirmButtonText: 'ตกลง'
+                            });
+                            return;
+                        }
+                        
+                        let rawYears = globalFinalYears + (globalFinalMonths / 12) + (globalFinalDays / 360);
+                        let calcYears = parseFloat(rawYears.toFixed(2));
+                        
+                        formulaStr = `เงินเดือนเฉลี่ย 60 เดือนสุดท้าย (${avg60.toLocaleString()}) × เวลาราชการ ${calcYears.toFixed(2)} ปี ÷ 50`;
+                        finalMoney = (avg60 * calcYears) / 50;
+                        
+                        let maxMoney = avg60 * 0.70;
+                        if (finalMoney > maxMoney) {
+                            finalMoney = maxMoney;
+                            capNote = `<br><span class="text-amber-600 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> จำกัดจำนวนสูงสุดไม่เกิน 70% ของเงินเดือนเฉลี่ย 60 เดือนสุดท้าย (${maxMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท)</span>`;
+                        } else {
+                            capNote = `<br><span class="text-slate-500 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> เวลาราชการสุทธิที่ใช้คำนวณคือ ${calcYears.toFixed(2)} ปี</span>`;
+                        }
+                        
+                    } else { 
+                        // บำนาญ + ไม่เป็น กบข.
+                        let extraYear = globalFinalMonths >= 6 ? 1 : 0;
+                        let calcYears = globalFinalYears + extraYear;
+                        
+                        let note = globalFinalMonths >= 6 
+                            ? `<br><span class="text-slate-500 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> ปัดเศษเวลา ${globalFinalMonths} เดือน ขึ้นเป็น 1 ปีเต็ม</span>` 
+                            : `<br><span class="text-slate-500 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> ปัดเศษเวลา ${globalFinalMonths} เดือน ทิ้งตามระเบียบ</span>`;
+
+                        if (calcYears > 50) {
+                            calcYears = 50;
+                            note += `<br><span class="text-amber-600 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> เวลาราชการเกิน 50 ปี ให้นับแค่ 50 ปีในการคำนวณ</span>`;
+                        }
+                        
+                        formulaStr = `(เงินเดือน ${baseSalary.toLocaleString()} + เงินเพิ่ม ${extraSalary.toLocaleString()}) × เวลาราชการ ${calcYears} ปี ÷ 50`;
+                        finalMoney = (totalSalary * calcYears) / 50;
+                        
+                        if (finalMoney > totalSalary) {
+                            finalMoney = totalSalary;
+                            capNote = `<br><span class="text-amber-600 text-[13px] mt-1 inline-block"><i class="fa-solid fa-circle-info mr-1"></i> จำกัดจำนวนสูงสุดต้องไม่เกินเงินเดือนเดือนสุดท้ายรวมเงินเพิ่มพิเศษ (${totalSalary.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท)</span>`;
+                        }
+                        capNote = note + capNote;
+                    }
+
+                    // ปัดเศษทศนิยมเป็น 2 หลักสำหรับเงินบำนาญ ก่อนนำไปคำนวณ ช.ค.บ. และ บำเหน็จดำรงชีพ
+                    finalMoney = parseFloat(finalMoney.toFixed(2));
+
+                    moneyResultDisplay.innerHTML = `${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-xl">บาท/เดือน</span>`;
+                    moneyFormulaDisplay.innerHTML = `<span class="font-semibold">สูตรที่ใช้:</span> ${formulaStr} ${capNote}`;
+                    
+                    // เช็ค ช.ค.บ. สำหรับผู้รับบำนาญ
+                    if (finalMoney > 0 && finalMoney < 11000) {
+                        chkbMoney = 11000 - finalMoney;
+                        chkbResultArea.innerHTML = `
+                            <div class="flex flex-col items-center text-center">
+                                <span class="text-sky-800 font-medium mb-1"><i class="fa-solid fa-circle-check mr-1"></i> มีสิทธิได้รับเงิน ช.ค.บ. เพิ่มอีก</span>
+                                <div class="text-3xl font-extrabold text-sky-600 drop-shadow-sm my-2">
+                                    ${chkbMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-lg">บาท/เดือน</span>
+                                </div>
+                                <div class="bg-white/60 px-4 py-2 rounded-xl border border-sky-100 text-sm text-slate-600 max-w-xl w-full">
+                                    <span class="font-semibold">เงื่อนไขที่ใช้:</span> 11,000 - ${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (เงินบำนาญ)
+                                </div>
+                            </div>`;
+                        chkbResultArea.classList.remove('hidden');
+                    }
+
+                    // --- คำนวณบำเหน็จดำรงชีพ 15 เท่า ---
+                    if (finalMoney > 0) {
+                        let totalLivingGratuity = finalMoney * 15; // ใช้เฉพาะบำนาญ x 15
+                        totalLivingGratuity = parseFloat(totalLivingGratuity.toFixed(2)); // คิดทศนิยม 2 หลักเช่นกัน
+
+                        // คำนวณการจ่ายแต่ละครั้ง (เพดานรวมไม่เกิน 500,000 บาท)
+                        let time1 = Math.min(totalLivingGratuity, 200000);
+                        let time2 = Math.min(Math.max(0, totalLivingGratuity - 200000), 200000);
+                        let time3 = Math.min(Math.max(0, totalLivingGratuity - 400000), 100000);
+
+                        let gratuityHtml = `
+                            <div class="flex flex-col items-center text-center">
+                                <span class="text-amber-800 font-medium mb-2"><i class="fa-solid fa-piggy-bank mr-1"></i> มีสิทธิได้รับเงินบำเหน็จดำรงชีพ 15 เท่า</span>
+                                <div class="text-2xl font-extrabold text-amber-600 drop-shadow-sm mb-3">
+                                    รวมทั้งสิ้น ${Math.min(totalLivingGratuity, 500000).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-base">บาท</span>
+                                </div>
+                                <div class="bg-white/60 px-4 py-3 rounded-xl border border-amber-100 text-sm text-slate-700 max-w-xl w-full text-left space-y-2">
+                                    <div class="font-semibold text-center border-b border-amber-200 pb-2 mb-2 text-amber-900">แบ่งจ่ายตามรอบอายุ ดังนี้:</div>
+                        `;
+                        
+                        if (time1 > 0) gratuityHtml += `<div class="flex justify-between items-center py-1"><span><i class="fa-solid fa-check text-amber-500 mr-2 text-xs"></i>ครั้งที่ 1 (เมื่อออกจากราชการ):</span> <span class="font-bold">${time1.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท</span></div>`;
+                        if (time2 > 0) gratuityHtml += `<div class="flex justify-between items-center py-1"><span><i class="fa-solid fa-check text-amber-500 mr-2 text-xs"></i>ครั้งที่ 2 (เมื่ออายุครบ 65 ปีบริบูรณ์):</span> <span class="font-bold">${time2.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท</span></div>`;
+                        if (time3 > 0) gratuityHtml += `<div class="flex justify-between items-center py-1"><span><i class="fa-solid fa-check text-amber-500 mr-2 text-xs"></i>ครั้งที่ 3 (เมื่ออายุครบ 70 ปีบริบูรณ์):</span> <span class="font-bold">${time3.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท</span></div>`;
+                        
+                        gratuityHtml += `
+                                    <div class="text-[13px] text-slate-500 mt-3 pt-3 border-t border-amber-200 leading-relaxed">
+                                        <span class="font-semibold text-slate-600">วิธีคำนวณ:</span> บำนาญ ${finalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} × 15 = ${totalLivingGratuity.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} บาท<br>(จำกัดวงเงินสูงสุดไม่เกิน 500,000 บาท)
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        livingGratuityArea.innerHTML = gratuityHtml;
+                        livingGratuityArea.classList.remove('hidden');
+                    }
+                }
+
+                // แสดงผลการคำนวณพร้อม Effect
+                moneyResultArea.classList.remove('hidden');
+                moneyResultArea.classList.add('animate-pulse');
+                setTimeout(() => moneyResultArea.classList.remove('animate-pulse'), 500);
+            });
+
+            function showResult() {
+                resultCard.classList.remove('hidden');
+                void resultCard.offsetWidth;
+                resultCard.classList.remove('opacity-0', 'translate-y-4');
+                resultCard.classList.add('opacity-100', 'translate-y-0');
+                
+                setTimeout(() => {
+                    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            }
+
+            function hideResult() {
+                resultCard.classList.add('opacity-0', 'translate-y-4');
+                resultCard.classList.remove('opacity-100', 'translate-y-0');
+                setTimeout(() => {
+                    resultCard.classList.add('hidden');
+                }, 500);
+            }
+
+            // ==========================================
+            // --- Visitor Counter Logic ---
+            // ==========================================
+            async function initVisitorCounter() {
+                const counterContainer = document.getElementById('visitorCounter');
+                
+                // 📌 นำ URL ของ Web App จาก Google Apps Script มาวางตรงนี้
+                const scriptURL = "https://script.google.com/macros/s/AKfycbysZTxgHBGapMdwE3fhTPbarWTpdQCCk8IsebmvKdohXkAeDZZCOeeCWQZA9AM1czwV/exec"; 
+                
+                try {
+                    if (!scriptURL) {
+                        renderFallback();
+                        return;
+                    }
+                    
+                    let fetchURL = scriptURL + "?api=counter"; 
+                    if (sessionStorage.getItem('gov_rights_visited')) {
+                        fetchURL += "&action=get"; 
+                    } else {
+                        sessionStorage.setItem('gov_rights_visited', 'true');
+                    }
+
+                    const response = await fetch(fetchURL);
+                    const data = await response.json();
+                    
+                    if (data && data.count !== undefined) {
+                        renderCounter(data.count);
+                    } else {
+                        renderFallback();
+                    }
+                } catch (error) {
+                    renderFallback();
+                }
+            }
+
+            function renderFallback() {
+                const counterContainer = document.getElementById('visitorCounter');
+                counterContainer.innerHTML = `<span class="text-slate-400 font-medium text-xs">-</span>`;
+            }
+
+            function renderCounter(totalVisits) {
+                const counterContainer = document.getElementById('visitorCounter');
+                const formattedTotal = totalVisits.toLocaleString('en-US');
+                
+                let counterHtml = '';
+                for(let char of formattedTotal) {
+                    if(char === ',') {
+                        counterHtml += `<span class="text-slate-400 font-bold px-0.5 text-xs">,</span>`;
+                    } else {
+                        counterHtml += `<span class="bg-slate-800 text-white font-mono font-bold px-1.5 py-0.5 rounded text-xs shadow-inner mx-px">${char}</span>`;
+                    }
+                }
+                counterContainer.innerHTML = counterHtml;
+            }
+            
+            initVisitorCounter();
+
+            // ==========================================
+            // --- User Manual Modal Logic ---
+            // ==========================================
+            const manualModal = document.getElementById('manualModal');
+            const manualModalContent = document.getElementById('manualModalContent');
+            const btnCloseManualModal = document.getElementById('btnCloseManualModal');
+            const btnAcknowledgeManual = document.getElementById('btnAcknowledgeManual');
+            const openManualBtns = document.querySelectorAll('.open-manual-btn');
+
+            function openManualModal() {
+                if (!manualModal) return;
+                manualModal.classList.remove('hidden');
+                void manualModal.offsetWidth;
+                manualModal.classList.remove('opacity-0');
+                manualModalContent.classList.remove('scale-95');
+                manualModalContent.classList.add('scale-100');
+            }
+
+            function closeManualModal() {
+                if (!manualModal) return;
+                manualModal.classList.add('opacity-0');
+                manualModalContent.classList.remove('scale-100');
+                manualModalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    manualModal.classList.add('hidden');
+                }, 300);
+            }
+
+            if (btnCloseManualModal) btnCloseManualModal.addEventListener('click', closeManualModal);
+            if (btnAcknowledgeManual) btnAcknowledgeManual.addEventListener('click', closeManualModal);
+
+            // ปิดหน้าต่างเมื่อคลิกพื้นที่ด้านนอกกรอบ Modal
+            if (manualModal) {
+                manualModal.addEventListener('click', (e) => {
+                    if (e.target === manualModal) {
+                        closeManualModal();
+                    }
+                });
+            }
+
+            // เชื่อมโยงเมนู "คู่มือการใช้งาน" ทั้งบน Desktop และ Mobile
+            openManualBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    openManualModal();
+                });
+            });
+
+            // แสดงหน้าต่างคู่มือการใช้งานอัตโนมัติเมื่อเปิดหน้าระบบ
+            openManualModal();
+
+        });
+    </script>
+</body>
+</html>
